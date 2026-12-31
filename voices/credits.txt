@@ -1,0 +1,5 @@
+Giọng đọc tạo bằng AI (VieNeu-TTS v3 Turbo) - AI-generated speech
+{
+  "vieneu-v3-turbo": "b5daee790bf7f94da74232259b4d8388dd2b80a7",
+  "moss-codec-nano-onnx": "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae"
+}
