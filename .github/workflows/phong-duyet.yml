@@ -1,0 +1,29 @@
+name: Kiểm tra phòng duyệt
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html','studio/gallery.js','tools/test_view.py','tools/offline.py','.github/workflows/phong-duyet.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Kiểm tra gói đầy đủ và gói một tệp
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip -q install playwright==1.55.0
+          python3 tools/offline.py Phong-Duyet-AI.html
+          .venv/bin/python tools/test_view.py Phong-Duyet-AI.html
+          .venv/bin/python tools/test_view.py index.html
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ket-qua-giao-dien
+          path: proof
+          retention-days: 3

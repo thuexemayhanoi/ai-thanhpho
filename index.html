@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hai thành phố AI · Phòng duyệt</title>
+<style>
+:root{color-scheme:dark;--gold:#ffcf7a;--ice:#82e1d7;--mute:#abbacb;--line:#2c3846;--paper:#101925}
+*{box-sizing:border-box}body{margin:0;background:#090f18;color:#f3f4f7;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header{max-width:1540px;margin:auto;padding:0 4.4vw}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:.7em 1em;max-width:100%}button,select{cursor:pointer}button:hover,select:hover,a:hover{border-color:var(--ice);color:var(--ice)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:var(--gold);text-decoration:none}h1,h2,h3,p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;height:73px}header strong{font-size:13px;letter-spacing:2.5px}header b,small{color:var(--ice)}.logo{display:flex;gap:12px;align-items:center}.logo svg{width:38px}
+.hero{isolation:isolate;position:relative;min-height:375px;display:flex;flex-direction:column;justify-content:flex-end;align-items:start;padding:50px;border-radius:19px;background:#152032;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.hero:before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#05101fef,transparent 82%),linear-gradient(0deg,#091423cd,transparent 52%)}
+.hero small{letter-spacing:2.2px;font-weight:650}.hero h1{font:700 clamp(38px,5.3vw,78px)/1.14 Georgia,serif;letter-spacing:-2px;margin:14px 0 16px;max-width:670px;text-shadow:0 1px 7px #08111fcc}
+.hero p{font-size:17px;max-width:490px;color:#f0e5d1}.hero nav{display:flex;gap:9px;margin-top:26px}.hero button{background:#111c31cd;font-size:14px}.hero .on{background:var(--gold);border-color:var(--gold);color:#142035;font-weight:bold}
+.filters{margin:27px 0 16px;display:flex;flex-wrap:wrap;gap:9px}#query{flex:1;min-width:180px}#episode{max-width:350px}
+#groups{display:flex;gap:7px;flex-wrap:wrap}#groups button{border-radius:30px;font-size:13px;padding:7px 12px}#groups .on{color:#0c222b;background:var(--ice);font-weight:bold}
+.counts{display:flex;gap:8px;align-items:baseline;justify-content:space-between;margin:22px 0 15px}.counts h2{font-size:22px}.counts span{color:var(--mute);font-size:13px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:15px}.tile{padding:0;overflow:hidden;text-align:left;position:relative;background:#101b2a;display:flex;flex-direction:column}.thumb{background:#08111e;position:relative;width:100%;aspect-ratio:5/6;display:grid;place-items:center;overflow:hidden}.thumb img,.thumb canvas{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain}
+.tile .caption{display:flex;flex-direction:column;width:100%;gap:4px;padding:13px 14px 16px}.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.6px;color:var(--mute)}.meta em{font-style:normal;color:var(--gold)}.caption strong{font-size:16px;line-height:1.3}.line{color:var(--mute);font-size:13px}.wave{color:var(--ice);text-align:center}.wave b{font:500 40px Georgia;display:block}.wave svg{display:block;width:120px;height:53px}.tile:hover .thumb img{transform:scale(1.035)}.thumb img{transition:transform .28s}.sprite{background-repeat:no-repeat;display:block;aspect-ratio:var(--ratio);width:min(100%,var(--limit));max-width:100%;background-size:var(--scale);background-position:var(--pos)}
+#more{display:block;margin:26px auto}#more[hidden]{display:none}
+footer{padding:28px 0 55px;border-top:1px solid var(--line);margin-top:35px;color:var(--mute)}
+dialog{width:min(900px,96vw);padding:0;border:1px solid var(--line);border-radius:18px;background:#0c1521;max-height:93dvh;color:#fff}dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}.photo{background:#060d18;min-height:177px;position:relative;display:grid;place-items:center}.photo img,.photo canvas{width:100%;max-height:56dvh;object-fit:contain;display:block}.photo .sprite{width:min(100%,53vh);max-width:530px}.photo audio{width:90%;margin:36px auto}.inside{padding:23px}.inside h2{font-size:27px;margin-top:6px}.inside p{color:#ced8e4;margin-top:10px}#close{position:absolute;z-index:3;right:9px;top:9px;border-radius:50%;width:39px;height:39px;padding:0;font-size:24px;background:#0b1524e8}.controls{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.controls button,.controls a,.controls input{padding:.5em .9em;font-size:14px}.controls a{border:1px solid var(--line);border-radius:9px}
+#extra{margin-top:12px;color:var(--gold);font-size:14px}.controls input[type=color]{height:38px;padding:5px}.controls input[type=range]{padding:0;accent-color:var(--ice)}#episodeInfo{padding:18px 0 0;color:#e6cb98}#episodeInfo:empty{display:none}
+@media(max-width:740px){header{height:60px}.logo svg{width:32px}header strong{font-size:11px;letter-spacing:1.4px}header a{font-size:13px}.hero{padding:19px;min-height:380px}.hero:before{background:linear-gradient(0deg,#081122 5%,#081122b8 44%,transparent 80%)}.hero h1{font-size:37px;margin:8px 0 9px;letter-spacing:-1px}.hero p{font-size:14px}.hero nav{gap:6px;margin-top:15px}.hero button{font-size:12px;padding:7px 11px}.hero small{font-size:11px}.filters{display:grid;grid-template-columns:1fr 46px;margin:18px 0 12px}#episode{grid-row:2;grid-column:1 / 3;width:100%;max-width:100%}#clear{font-size:0;padding:0}#clear:before{content:'↺';font-size:21px}.filters input,.filters select{font-size:16px;min-width:0}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.counts{flex-wrap:wrap;gap:0}.counts span{font-size:12px}.counts h2{font-size:19px}.tile .caption{padding:10px}.caption strong{font-size:15px}.inside{padding:16px}.inside h2{font-size:22px}#groups{gap:6px}#groups button{font-size:12px;padding:6px 10px}.line{font-size:12px}.photo img{max-height:51dvh}}
+</style></head><body>
+<header><div class="logo"><svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#ffcf7a" d="M2 26H46M11 29V7M37 29V7M3 22L11 9Q24 28 37 9L45 22"/><path stroke="#82e1d7" d="M19 9a5 5 0 0110 0M24 1V0M16 4L14 2M32 4L34 2"/></svg><strong>PHÒNG DUYỆT <b> / AI</b></strong></div><a href="https://github.com/thuexemayhanoi/ai-thanhpho" target="_blank" rel="noopener">GitHub ↗</a></header>
+<main>
+<section class="hero"><img id="cover" alt="Bộ ảnh thử ba tập"><small id="kicker"></small><h1>Hai thành phố AI</h1><p id="intro"></p><nav id="featured" aria-label="Ba tập có phân cảnh"></nav></section>
+<div class="filters"><input id="query" type="search" placeholder="Tìm tên hoặc mã, ví dụ Mít, NV01…" aria-label="Tìm tài sản"><select id="episode" aria-label="Chọn tập"></select><button id="clear" aria-label="Đặt lại bộ lọc">Đặt lại</button></div>
+<div id="groups"></div><div id="episodeInfo"></div>
+<div class="counts"><h2 id="heading"></h2><span id="total" aria-live="polite"></span></div>
+<section id="grid" aria-label="Danh sách tài sản"></section><button id="more">Xem thêm</button>
+<footer>Điểm QA áp dụng cho từng loại mẫu. Ảnh tạo hình chưa gắn khớp. Chuyển động hiển thị trên khung thử. Giọng đọc được tạo bằng VieNeu-TTS v3 Turbo.</footer></main>
+<dialog id="modal"><button id="close" aria-label="Đóng">×</button><div class="photo" id="display"></div><div class="inside"><small id="code"></small><h2 id="title"></h2><p id="detail"></p><p id="line"></p><div id="extra"></div><div class="controls" id="controls"></div></div></dialog>
+<script src="production/catalog.js"></script>
+<script src="studio/motion.js"></script>
+<script src="studio/preview.js"></script>
+<script src="studio/face.js"></script>
+<script src="studio/effects.js"></script>
+<script src="studio/gallery.js"></script>
+</body></html>

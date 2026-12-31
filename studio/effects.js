@@ -88,4 +88,3 @@ function paint(c,id,time,o={}){
 }
 root.Stage={paint}
 })(typeof window==='undefined'?globalThis:window);
-

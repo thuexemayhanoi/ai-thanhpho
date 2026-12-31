@@ -123,4 +123,3 @@ function joints(v,scale=1){
 }
 root.Pose={clips,sample,joints}
 })(typeof window==='undefined'?globalThis:window);
-
