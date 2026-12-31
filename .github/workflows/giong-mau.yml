@@ -1,0 +1,36 @@
+name: Thu thử giọng tiếng Việt
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['studio/voices.json', 'tools/voices.py', '.github/workflows/giong-mau.yml']
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: thuexemayhanoi/bi-video
+          ref: a2a5bd2c0294eb8d0fd01892fc61392e8d26d332
+          sparse-checkout: cong-cu/vieneu
+          path: tts-kit
+          persist-credentials: false
+      - name: Cài bộ đọc khóa phiên bản, chỉ chạy CPU
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-venv >/dev/null
+          sh tts-kit/cong-cu/vieneu/scripts/install.sh --precision both
+      - name: Xuất 24 mẫu thử
+        run: ~/.vieneu-tts/venv/bin/python tools/voices.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: giong-mau
+          path: takes
+          if-no-files-found: error
+          retention-days: 5
