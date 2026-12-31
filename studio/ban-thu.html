@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Bàn thử không giao diện</title><style>body{margin:0;background:#111}canvas{display:block}</style><canvas id="c" width="540" height="960"></canvas>
+<script src="facemesh.js"></script><script src="motion.js"></script><script src="face.js"></script><script src="effects.js"></script><script src="stage.js"></script><script src="actor.js"></script><script src="kinds.js"></script><script src="props.js"></script><script src="director.js"></script>
+<script>window.st=new Stage(document.getElementById('c'));window.cache={};
+window.actor=async id=>cache[id]||(cache[id]=await Actor.load(st,id,'../'));
+/* chạy nhân vật tới thời điểm t bằng bước 1/60 giây rồi vẽ */
+window.run=(a,sec)=>{for(let i=0;i<Math.round(sec*60);i++)a.update(1/60)};
+window.grab=(q=.9)=>{st.draw();return st.canvas.toDataURL('image/jpeg',q)};window.ready=true</script>
