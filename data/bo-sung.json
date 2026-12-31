@@ -1,0 +1,363 @@
+[
+ {
+  "id": "BS01",
+  "ten": "Ô che mưa",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI189",
+  "taps": [
+   189
+  ]
+ },
+ {
+  "id": "BS02",
+  "ten": "Thang gỗ",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI041",
+  "taps": [
+   41
+  ]
+ },
+ {
+  "id": "BS03",
+  "ten": "Cần câu có phao",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI003, AI010",
+  "taps": [
+   3,
+   10
+  ]
+ },
+ {
+  "id": "BS04",
+  "ten": "Xe nôi",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI010",
+  "taps": [
+   10
+  ]
+ },
+ {
+  "id": "BS05",
+  "ten": "Quạt nan cầm tay",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI033, AI178",
+  "taps": [
+   33,
+   178
+  ]
+ },
+ {
+  "id": "BS06",
+  "ten": "Quạt trần",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI021, AI119",
+  "taps": [
+   21,
+   119
+  ]
+ },
+ {
+  "id": "BS07",
+  "ten": "Võng",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI014",
+  "taps": [
+   14
+  ]
+ },
+ {
+  "id": "BS08",
+  "ten": "Búa gỗ xử án",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI074, AI141, AI240",
+  "taps": [
+   74,
+   141,
+   240
+  ]
+ },
+ {
+  "id": "BS10",
+  "ten": "Huy chương vàng",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI164",
+  "taps": [
+   164
+  ]
+ },
+ {
+  "id": "BS11",
+  "ten": "Con cá",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI003, AI091, AI122",
+  "taps": [
+   3,
+   91,
+   122
+  ]
+ },
+ {
+  "id": "BS12",
+  "ten": "Nồi cá kho",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI004, AI135, AI202, AI242",
+  "taps": [
+   4,
+   135,
+   202,
+   242
+  ]
+ },
+ {
+  "id": "BS13",
+  "ten": "Bánh mì kẹp",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI127, AI136, AI173",
+  "taps": [
+   127,
+   136,
+   173
+  ]
+ },
+ {
+  "id": "BS14",
+  "ten": "Kẹo mút",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI149, AI216",
+  "taps": [
+   149,
+   216
+  ]
+ },
+ {
+  "id": "BS15",
+  "ten": "Cái thìa",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI084, AI133, AI140, AI143",
+  "taps": [
+   84,
+   133,
+   140,
+   143
+  ]
+ },
+ {
+  "id": "BS16",
+  "ten": "Ngọn hải đăng",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI212",
+  "taps": [
+   212
+  ]
+ },
+ {
+  "id": "BS18",
+  "ten": "Kéo cắt tóc",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI038",
+  "taps": [
+   38
+  ]
+ },
+ {
+  "id": "BS19",
+  "ten": "Ghế cắt tóc",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI038",
+  "taps": [
+   38
+  ]
+ },
+ {
+  "id": "BS20",
+  "ten": "Va li kéo",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI080",
+  "taps": [
+   80
+  ]
+ },
+ {
+  "id": "BS22",
+  "ten": "Cây rau xanh",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI133, AI204, AI233",
+  "taps": [
+   133,
+   204,
+   233
+  ]
+ },
+ {
+  "id": "BS23",
+  "ten": "Thảm chùi chân",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI246",
+  "taps": [
+   246
+  ]
+ },
+ {
+  "id": "BS24",
+  "ten": "Dây pháo đỏ",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI066",
+  "taps": [
+   66
+  ]
+ },
+ {
+  "id": "BS25",
+  "ten": "Hộp kem ba viên",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI004, AI131, AI146, AI157",
+  "taps": [
+   4,
+   131,
+   146,
+   157
+  ]
+ },
+ {
+  "id": "BS26",
+  "ten": "Bồn cầu",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI012, AI069",
+  "taps": [
+   12,
+   69
+  ]
+ },
+ {
+  "id": "BS27",
+  "ten": "Núi muối và xẻng",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI130",
+  "taps": [
+   130
+  ]
+ },
+ {
+  "id": "BS28",
+  "ten": "Cổng về đích",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI047, AI072, AI181, AI198",
+  "taps": [
+   47,
+   72,
+   181,
+   198
+  ]
+ },
+ {
+  "id": "BS29",
+  "ten": "Chồng chăn gối",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI006, AI093, AI211",
+  "taps": [
+   6,
+   93,
+   211
+  ]
+ },
+ {
+  "id": "BS30",
+  "ten": "Túi lưới rau củ",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI095",
+  "taps": [
+   95
+  ]
+ },
+ {
+  "id": "BS31",
+  "ten": "Buồng thang máy",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI006, AI093, AI106, AI146, AI241",
+  "taps": [
+   6,
+   93,
+   106,
+   146,
+   241
+  ]
+ },
+ {
+  "id": "BS32",
+  "ten": "Huy hiệu ngôi sao",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI009",
+  "taps": [
+   9
+  ]
+ },
+ {
+  "id": "BS33",
+  "ten": "Gói cốm lá sen",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI033",
+  "taps": [
+   33
+  ]
+ }
+]

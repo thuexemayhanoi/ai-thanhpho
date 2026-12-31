@@ -15,7 +15,7 @@ FORCE={'DC05':'chay','DC21':'chay','CT014':'chay','CT030':'chay','DK63':'chay','
 def main(ids):
     A={a['id']:a for a in json.loads((ROOT/'data/assets.json').read_text())};out=ROOT/'rig/props';out.mkdir(parents=True,exist_ok=True);f=out/'props.json';db=json.loads(f.read_text()) if f.exists() else {}
     for n in ids or [i for i in A if i[:2] in('DC','DK','CT')]:
-        p=CACHE/f'props/{n}.png'
+        p=CACHE/f'khoa/{n}.png';p=p if p.exists() else CACHE/f'props/{n}.png'
         if not p.exists():print('thiếu',n);continue
         im=cv2.imread(str(p),-1);a=im[...,3].astype(np.float32)/255;H,W=a.shape;big=W>2000
         e=max(2,int(W*.004));a[:e]=0;a[-e:]=0;a[:,:e]=0;a[:,-e:]=0

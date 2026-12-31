@@ -20,7 +20,7 @@ def ma(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def goc_anh(i):
     t=json.loads((ROOT/'data/tiles.json').read_text()).get(i)
     if t:im=cv2.imread(str(ROOT/t['file']),cv2.IMREAD_COLOR);return im[t['y']:t['y']+t['h'],t['x']:t['x']+t['w']]
-    for d in('cast','sets','props'):
+    for d in('cast','sets','props','bo-sung'):
         p=ROOT/f'art/{d}/{i}.webp'
         if p.exists():return cv2.imread(str(p),cv2.IMREAD_COLOR)
 def ncc(a,b,m):
@@ -70,16 +70,14 @@ def canh(i,r):
 def dao_cu(i,r):
     im=cv2.imread(str(OUT/'hinh'/r['hinh']),-1);g=goc_anh(i);c=None;nt=None
     if g is not None:
-        S=3 if max(g.shape)<420 else 1.5 if max(g.shape)<900 else 1;big=cv2.resize(g,None,fx=S,fy=S,interpolation=cv2.INTER_CUBIC);h0,w0=im.shape[:2];best=(-1,1)
+        k=240/max(g.shape[:2]);big=cv2.resize(g,None,fx=k,fy=k,interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_CUBIC);h0,w0=im.shape[:2];top=min(big.shape[1]/w0,big.shape[0]/h0)
         def thu(sc):
-            w,h=int(w0*sc),int(h0*sc)
-            if w<24 or h<24 or w>big.shape[1] or h>big.shape[0]:return -1,None
-            t=cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA);m=cv2.erode((t[...,3]>200).astype(np.uint8),np.ones((5,5)));
-            if m.sum()<150:m=(t[...,3]>200).astype(np.uint8)
-            s=cv2.matchTemplate(big,t[...,:3],cv2.TM_CCOEFF_NORMED,mask=np.repeat(m[...,None],3,2));s[~np.isfinite(s)]=-1;_,v,_,p=cv2.minMaxLoc(s);return v,p
-        top=min(big.shape[1]/w0,big.shape[0]/h0)
-        for sc in np.linspace(.3,1,22)*top:best=max(best,(thu(sc)[0],sc))
-        for sc in best[1]*np.linspace(.965,1.035,9):best=max(best,(thu(sc)[0],sc))
+            w,h=int(round(w0*sc)),int(round(h0*sc))
+            if min(w,h)<10 or w>big.shape[1] or h>big.shape[0]:return -1
+            t=cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA);m=(t[...,3]>200).astype(np.uint8);e=cv2.erode(m,np.ones((3,3)));m=e if e.sum()>80 else m
+            if m.sum()<40:return -1
+            v=cv2.matchTemplate(big,t[...,:3],cv2.TM_CCOEFF_NORMED,mask=np.repeat(m[...,None],3,2));v=v[np.isfinite(v)];return float(np.clip(v,-1,1).max()) if v.size else -1
+        best=max((thu(sc),sc) for sc in np.linspace(.35,1,17)*top);best=max([best]+[(thu(sc),sc) for sc in best[1]*np.array([.955,.97,.985,1.015,1.03]) if sc<=top])
         c=float(best[0])
     k1=L(c,.35,.9) if c is not None else None;k2=L(r['bien'],.02,.35)*.6+L(-abs(r['xoay']-.82),-.45,-.08)*.25+L(-r['loXoay'],-.25,-.02)*.15;k4=L(-r['lechTay'],-.12,-.01)*.5+(TRAN if r["dung"] and r['sanMin']>-.02 else 0)*.5;kb=(ROOT/f"rig/props/{i}.webp").stat().st_size/1024;k6=L(-kb,-600,-90);nang=[]
     if c is not None and c<.3:nang.append('tách nền sai vật')
