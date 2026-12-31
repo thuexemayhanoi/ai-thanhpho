@@ -1,0 +1,13 @@
+{"id": "T03", "ten": "Chạy và dừng", "set": "BM03", "dai": 9, "vai": {"grok": {"id": "NV04", "x": -0.9, "z": -5}}, "do": {}, "loi": {},
+ "dien":[
+  [0, "", "may", "thap", "grok", {"giay": 5, "tay": 1.2}],
+  [0.1, "grok", "toi", {"x": 0.1, "z": 0.3, "yaw": 0, "dong": "CD03"}],
+  [0.2, "", "am", "AT02", {"to": 0.5}],
+  [3.05, "", "fx", "FX34", 0.9, {"tai": "grok", "lech": [0, -1.5, 0], "m": 1.8}],
+  [3.05, "", "rung", 0.7],
+  [3.05, "", "am", "AT61", {"to": 0.5}],
+  [3.3, "grok", "dong", "CD46", {"loop": false}],
+  [4.4, "", "may", "trung", "grok", {"giay": 4, "noi": 0.5, "quanh": 14}],
+  [5.2, "grok", "mat", "BC13"],
+  [5.6, "grok", "dong", "CD04", {"loop": false}]
+ ]}

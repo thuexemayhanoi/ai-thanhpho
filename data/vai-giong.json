@@ -1,0 +1,227 @@
+{
+ "vai": {
+  "NV01": "GT02",
+  "NV02": "GT03",
+  "NV03": "GT04",
+  "NV04": "GT05",
+  "NV05": "GT06",
+  "NV06": "GT07",
+  "NV07": "GT08",
+  "NV08": "GT09",
+  "NV09": "GT10",
+  "NV10": "GT11",
+  "NV11": "GT12",
+  "NV12": "GT13",
+  "NV13": "GT14",
+  "VT01": "GT19",
+  "VT02": "GT20",
+  "VT03": "GT21",
+  "VT04": "GT25",
+  "VT05": "GT15",
+  "VT06": "GT16",
+  "VT07": "GT26",
+  "VT08": "GT18",
+  "VT09": "GT22",
+  "VT10": "GT27",
+  "VT11": "GT28",
+  "VT12": "GT29",
+  "VT13": "GT30",
+  "VT14": "GT31",
+  "VT15": "GT32",
+  "VT16": "GT33",
+  "VT17": "GT34",
+  "VT18": "GT35",
+  "VT19": "GT36",
+  "VT20": "GT37",
+  "VT21": "GT38",
+  "VT22": "GT39",
+  "VT23": "GT40",
+  "VT24": "GT41",
+  "VT25": "GT42",
+  "VT26": "GT43",
+  "VT27": "GT23",
+  "VT28": "GT44"
+ },
+ "them": {
+  "GT25": {
+   "vai": "VT04",
+   "ten": "Học sinh",
+   "preset": "Trúc Ly",
+   "rate": 1.12,
+   "pitch": 1.16,
+   "line": "Thưa cô, bài này máy làm hộ em ạ!",
+   "lang": "vi-VN"
+  },
+  "GT26": {
+   "vai": "VT07",
+   "ten": "Bà bán nước",
+   "preset": "Ngọc Trân",
+   "rate": 0.88,
+   "pitch": 0.9,
+   "line": "Trà đá năm nghìn, chuyện phiếm miễn phí.",
+   "lang": "vi-VN"
+  },
+  "GT27": {
+   "vai": "VT10",
+   "ten": "Người ngoài hành tinh",
+   "preset": "Adam bựa",
+   "rate": 1.08,
+   "pitch": 1.38,
+   "line": "Cho hỏi, phở có mấy mặt trăng?",
+   "lang": "vi-VN"
+  },
+  "GT28": {
+   "vai": "VT11",
+   "ten": "Người quản lý",
+   "preset": "Thùy Dung",
+   "rate": 1.02,
+   "pitch": 0.95,
+   "line": "Tuần sau họp để chốt lịch họp nhé.",
+   "lang": "vi-VN"
+  },
+  "GT29": {
+   "vai": "VT12",
+   "ten": "Lính gác",
+   "preset": "Quang Sơn",
+   "rate": 0.92,
+   "pitch": 0.74,
+   "line": "Đứng lại! Mật khẩu hôm nay là gì?",
+   "lang": "vi-VN"
+  },
+  "GT30": {
+   "vai": "VT13",
+   "ten": "Trọng tài",
+   "preset": "Adam",
+   "rate": 1.12,
+   "pitch": 0.92,
+   "line": "Thẻ đỏ! Mời cả quả bóng ra ngoài!",
+   "lang": "vi-VN"
+  },
+  "GT31": {
+   "vai": "VT14",
+   "ten": "Nhân viên văn phòng",
+   "preset": "Hải Đăng",
+   "rate": 0.9,
+   "pitch": 0.9,
+   "line": "Em xin nghỉ phép để đi làm thêm ạ.",
+   "lang": "vi-VN"
+  },
+  "GT32": {
+   "vai": "VT15",
+   "ten": "Người bán hàng",
+   "preset": "Kim Thanh",
+   "rate": 1.1,
+   "pitch": 1.12,
+   "line": "Rau tươi đây! Mua một bó tặng một lời khen!",
+   "lang": "vi-VN"
+  },
+  "GT33": {
+   "vai": "VT16",
+   "ten": "Khán giả",
+   "preset": "Đoan Trang",
+   "rate": 1.16,
+   "pitch": 1.06,
+   "line": "Vào rồi! Ơ, khoan, bóng ở đâu?",
+   "lang": "vi-VN"
+  },
+  "GT34": {
+   "vai": "VT17",
+   "ten": "Phi hành gia",
+   "preset": "Quốc Tuấn",
+   "rate": 0.96,
+   "pitch": 0.88,
+   "line": "Mặt đất nghe rõ không? Tôi quên khóa cửa tàu.",
+   "lang": "vi-VN"
+  },
+  "GT35": {
+   "vai": "VT18",
+   "ten": "Người dẫn chương trình",
+   "preset": "Minh Đức",
+   "rate": 1.06,
+   "pitch": 1.05,
+   "line": "Xin một tràng pháo tay cho cây cầu!",
+   "lang": "vi-VN"
+  },
+  "GT36": {
+   "vai": "VT19",
+   "ten": "Đầu bếp",
+   "preset": "Thanh Bình",
+   "rate": 1.02,
+   "pitch": 0.8,
+   "line": "Món này nêm đúng một giọt nước mắt.",
+   "lang": "vi-VN"
+  },
+  "GT37": {
+   "vai": "VT20",
+   "ten": "Bảo vệ",
+   "preset": "Thái Sơn",
+   "rate": 0.9,
+   "pitch": 0.78,
+   "line": "Đỗ phi thuyền thì cũng phải lấy vé.",
+   "lang": "vi-VN"
+  },
+  "GT38": {
+   "vai": "VT21",
+   "ten": "Bố hồi bé",
+   "preset": "Trúc Ly",
+   "rate": 1.06,
+   "pitch": 1.22,
+   "line": "Lớn lên con sẽ không họp nhiều như bố!",
+   "lang": "vi-VN"
+  },
+  "GT39": {
+   "vai": "VT22",
+   "ten": "Nhà vua",
+   "preset": "Thiện Minh",
+   "rate": 0.86,
+   "pitch": 0.82,
+   "line": "Trẫm cho phép tan học sớm!",
+   "lang": "vi-VN"
+  },
+  "GT40": {
+   "vai": "VT23",
+   "ten": "Lễ tân",
+   "preset": "Mai Anh",
+   "rate": 1.0,
+   "pitch": 1.04,
+   "line": "Dạ, sếp vừa đi họp ở tương lai rồi ạ.",
+   "lang": "vi-VN"
+  },
+  "GT41": {
+   "vai": "VT24",
+   "ten": "Vận động viên",
+   "preset": "Đức Trí",
+   "rate": 1.08,
+   "pitch": 0.94,
+   "line": "Tôi về nhất vì chạy nhầm chiều.",
+   "lang": "vi-VN"
+  },
+  "GT42": {
+   "vai": "VT25",
+   "ten": "Nhạc công",
+   "preset": "Xuân Vĩnh",
+   "rate": 0.94,
+   "pitch": 0.9,
+   "line": "Nốt này buồn, vì chưa được trả lương.",
+   "lang": "vi-VN"
+  },
+  "GT43": {
+   "vai": "VT26",
+   "ten": "Bé sơ sinh",
+   "preset": "Trúc Ly",
+   "rate": 0.98,
+   "pitch": 1.44,
+   "line": "Oe oe! Bế con, con ký cho!",
+   "lang": "vi-VN"
+  },
+  "GT44": {
+   "vai": "VT28",
+   "ten": "Thợ sửa máy",
+   "preset": "Ngọc Huyền",
+   "rate": 1.08,
+   "pitch": 0.97,
+   "line": "Hỏng nhẹ thôi, chỉ rơi mất cái động cơ.",
+   "lang": "vi-VN"
+  }
+ }
+}

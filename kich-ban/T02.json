@@ -1,0 +1,11 @@
+{"id": "T02", "ten": "Bước đi", "set": "BM02", "dai": 10, "vai": {"mit": {"id": "NV11", "x": 0.2, "z": -3.4}}, "do": {}, "loi": {},
+ "dien":[
+  [0, "", "may", "toan", "mit", {"giay": 6, "tay": 0.6}],
+  [0, "", "am", "AT18", {"to": 0.25, "lap": 1, "dai": 10}],
+  [0.2, "mit", "toi", {"x": 0.1, "z": 0.4, "yaw": 0, "dong": "CD02"}],
+  [0.3, "", "am", "AT02", {"to": 0.35}],
+  [4.6, "", "may", "trung", "mit", {"giay": 5, "noi": 1}],
+  [6.4, "mit", "nhin", "may"],
+  [7, "mit", "mat", "BC04"],
+  [7.3, "mit", "dong", "CD28", {"loop": false}]
+ ]}

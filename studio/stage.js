@@ -29,8 +29,8 @@ void main(){vec3 p=vec3(aP.xy,mix(aP.z,aP.w,uBack))*.0625;vec3 n=aN.xyz;if(uBack
  gl_Position=uVP*w;}`;
 const FS_ACTOR=`#version 300 es
 precision highp float;in vec2 vUV;in vec3 vN,vN0,vW;in float vH;uniform sampler2D uT;uniform float uBack,uMode,uFade,uNight,uAlpha,uBlurry;uniform vec3 uKey,uKeyC,uAmb,uRimC,uEye;uniform vec4 uTint;out vec4 o;
-void main(){vec4 t=texture(uT,vUV,uBlurry);float a=t.a;
- if(uMode>1.5){if(a<.4)discard;o=vec4(0.,0.,0.,1.);return;}
+void main(){float st=smoothstep(.6,.12,abs(vN0.z)/max(length(vN0),.01));vec4 t=texture(uT,vUV,uBlurry+st*3.);float a=t.a;
+ if(uMode>1.5){if(a<.4)discard;o=vec4(1.);return;}
  float e=max(fwidth(a),.02);a=clamp((a-.42)/e+.5,0.,1.);if(a<.03)discard;
  vec3 N=normalize(vN),N0=normalize(vN0),Vv=normalize(uEye-vW);
  float d=dot(N,uKey)-dot(N0,normalize(vec3(-.25,.45,.86)))*.85;float sh=clamp(1.+.55*d,.42,1.4);
@@ -47,7 +47,7 @@ const FS_SET=`#version 300 es
 precision highp float;in vec2 vUV;in vec3 vW;uniform sampler2D uT,uS;uniform float uNight,uWarm,uDof,uHasA,uTime,uFocus,uGround;uniform vec4 uSh;out vec4 o;
 void main(){float dz=abs(vW.z-uFocus);float lod=uDof*smoothstep(1.2,9.,dz)*3.2;vec4 t=textureLod(uT,vUV,lod);vec3 c=t.rgb;
  float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float glow=smoothstep(.72,.98,mx)*smoothstep(.12,.55,mx-mn+.25*step(.95,mn));
- vec3 night=c*vec3(.2,.27,.55)+vec3(.012,.02,.055);night=mix(night,c*vec3(1.08,.98,.86),glow*.9);
+ vec3 night=c*vec3(.27,.34,.62)+vec3(.014,.022,.055);night=mix(night,c*vec3(1.08,.98,.86),glow*.9);
  vec3 day=pow(c,vec3(.72))*vec3(1.12,1.06,.95)+vec3(.05,.045,.03);c=mix(c,night,uNight);c=mix(c,day,uWarm);
  if(uGround>.5){vec2 s=(vW.xz-uSh.xy)/uSh.zw+.5;float k=smoothstep(.12,.0,abs(vW.y));if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){float r=0.,wt=0.;for(int i=0;i<12;i++){float a=float(i)*2.399,q=sqrt(float(i)+.5)*.0042;r+=texture(uS,s+vec2(cos(a),sin(a))*q).r;wt+=1.;}c*=1.-.62*k*r/wt;}}
  float a=t.a;if(uHasA>.5){if(a<.02)discard;}else a=1.;o=vec4(c,a);}`;
@@ -94,7 +94,7 @@ class Stage{
   const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ib,gl.STATIC_DRAW);gl.bindVertexArray(null);return{a,n:ib.length}}
  /* Bối cảnh: dựng lại hình học từ ảnh + độ sâu theo máy quay gốc, để máy quay di chuyển có thị sai thật. */
  async loadSet(id,base=''){const gl=this.gl,url=base+'rig/sets/'+encodeURIComponent(id)+'/',j=await(await fetch(url+'set.json')).json(),L=[];
-  for(const l of j.lop){const img=await Stage.image(url+l.anh),buf=await(await fetch(url+l.luoi)).arrayBuffer(),nv=l.v,vb=new Float32Array(buf,0,nv*5),ib=new Uint32Array(buf,nv*20,l.i),a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,vb,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ib,gl.STATIC_DRAW);gl.bindVertexArray(null);L.push({...l,a,n:l.i,t:this.texture(img)})}
+  for(const l of j.lop){const img=await Stage.image(url+l.anh),buf=await(await fetch(url+l.luoi)).arrayBuffer(),nv=l.v,vb=new Float32Array(buf,0,nv*5),ib=new Uint32Array(buf,nv*20,l.i),a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,vb,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ib,gl.STATIC_DRAW);gl.bindVertexArray(null);const t=this.texture(img);if(l.san)for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.MIRRORED_REPEAT);L.push({...l,a,n:l.i,t})}
   if(this.set)for(const l of this.set.L){gl.deleteTexture(l.t);gl.deleteVertexArray(l.a)}
   this.set={...j,L};this.camHome();this.light={...this.light,...(j.den||{})};return this.set}
  camHome(){const c=this.set&&this.set.may;if(c)this.cam={eye:c.eye.slice(),at:[c.eye[0],c.eye[1],c.eye[2]-10],fov:c.fov,roll:0,shift:[0,c.shift]}}

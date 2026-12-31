@@ -1,0 +1,13 @@
+{"id": "T04", "ten": "Quay đầu, quay người", "set": "BM05", "dai": 10, "vai": {"gemini": {"id": "NV05"}}, "do": {}, "loi": {},
+ "dien":[
+  [0, "", "may", "trung", "gemini", {"giay": 10}],
+  [0.6, "gemini", "nhin", [-2.5, 1.6, 2]],
+  [2, "gemini", "nhin", [2.5, 1.6, 2]],
+  [3.4, "gemini", "nhin", "may"],
+  [4.2, "", "may", "toan", "gemini", {"giay": 6, "noi": 0.8}],
+  [4.6, "gemini", "quay", 38, 0.7],
+  [5.8, "gemini", "quay", -38, 0.9],
+  [7.2, "gemini", "vong", 398, 0.62],
+  [7.2, "", "am", "AT61", {"to": 0.6}],
+  [8, "gemini", "mat", "BC13"]
+ ]}

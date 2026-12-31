@@ -1,0 +1,10 @@
+{"id": "T05", "ten": "Nói tiếng Việt, khớp khẩu hình", "set": "BM04", "dai": 10, "vai": {"gemini": {"id": "NV05", "nhin": "may"}}, "do": {}, "loi": {"g1": ["GT06", "Tương lai thứ ba thì hết chỗ gửi xe máy."]},
+ "dien":[
+  [0, "", "may", "can", "gemini", {"giay": 10, "day": 0.08, "ti": 2.6}],
+  [0.4, "gemini", "mat", "BC09", 0.5],
+  [0.5, "gemini", "noi", "GT06"],
+  [3.8, "", "may", "trung", "gemini", {"giay": 5, "noi": 0.8}],
+  [4.2, "gemini", "dong", "CD37", {"loop": false}],
+  [4.4, "gemini", "noi", "kich-ban/tieng/T05-g1"],
+  [4.6, "gemini", "mat", "BC13", 0.7]
+ ]}

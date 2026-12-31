@@ -1,0 +1,62 @@
+[
+{
+"id": "T01",
+"ten": "Đứng, thở, chớp mắt",
+"dai": 9
+},
+{
+"id": "T02",
+"ten": "Bước đi",
+"dai": 10
+},
+{
+"id": "T03",
+"ten": "Chạy và dừng",
+"dai": 9
+},
+{
+"id": "T04",
+"ten": "Quay đầu, quay người",
+"dai": 10
+},
+{
+"id": "T05",
+"ten": "Nói tiếng Việt, khớp khẩu hình",
+"dai": 10
+},
+{
+"id": "T06",
+"ten": "Hai nhân vật đối thoại",
+"dai": 12
+},
+{
+"id": "T07",
+"ten": "Cầm và trao đạo cụ",
+"dai": 11
+},
+{
+"id": "T08",
+"ten": "Đánh nhau, né đòn",
+"dai": 10
+},
+{
+"id": "T09",
+"ten": "Bay và dùng siêu năng lực",
+"dai": 11
+},
+{
+"id": "T10",
+"ten": "AI001 · Đám cưới, tia sáng cắt bánh",
+"dai": 14
+},
+{
+"id": "T11",
+"ten": "AI026 · Xe máy xuyên thời gian, khủng long",
+"dai": 15
+},
+{
+"id": "T12",
+"ten": "AI225 · Cây cầu chạy, đổi mũ và đánh cờ",
+"dai": 15
+}
+]

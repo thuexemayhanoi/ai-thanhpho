@@ -1,0 +1,10 @@
+{"id": "T01", "ten": "Đứng, thở, chớp mắt", "set": "BM01", "dai": 9, "vai": {"claude": {"id": "NV01", "nhin": "may"}}, "do": {}, "loi": {},
+ "dien":[
+  [0, "", "may", "toan", "claude", {"giay": 9, "day": 0.12}],
+  [0, "", "am", "AT01", {"to": 0.18, "lap": 1, "dai": 9}],
+  [2.6, "", "may", "trung", "claude", {"giay": 5, "day": 0.1, "noi": 1.2}],
+  [3.2, "claude", "mat", "BC04", 0.8],
+  [5.6, "", "may", "can", "claude", {"giay": 4, "noi": 0.9, "day": 0.06}],
+  [6.2, "claude", "mat", "BC02", 0.7],
+  [7.6, "claude", "mat", "BC01"]
+ ]}

@@ -1,0 +1,23 @@
+{"id": "T09", "ten": "Bay và dùng siêu năng lực", "set": "C01", "dai": 11, "vai": {"muse": {"id": "NV03", "x": 0, "z": 0.2}}, "do": {"bong": {"id": "DK46", "an": 1}}, "loi": {},
+ "dien":[
+  [0, "", "may", "thap", "muse", {"giay": 4}],
+  [0.4, "muse", "nen", 0.9, 0.3],
+  [0.7, "muse", "nen", 1, 0.2, "nay"],
+  [0.7, "muse", "bay", 0.95, 1.2],
+  [0.7, "muse", "dong", "CD50"],
+  [0.7, "", "am", "AT39", {"to": 0.35}],
+  [0.75, "", "fx", "FX34", 0.8, {"tai": [0, 0.1, 0.2], "m": 2}],
+  [1.6, "", "may", "toan", "muse", {"giay": 5, "noi": 1, "quanh": -22, "lui": 0.12}],
+  [2.3, "muse", "noi", "GT04"],
+  [2.4, "muse", "mat", "BC04"],
+  [4.4, "muse", "dong", "CD36", {"loop": false}],
+  [4.7, "", "fx", "FX15", 1.6, {"tai": "muse", "lech": [0.55, -0.35, 0.5], "m": 1.2, "anh": "bong"}],
+  [4.7, "", "am", "AT22", {"to": 0.6}],
+  [6, "", "fx", "FX21", 2.4, {"tai": "muse", "lech": [0, -0.75, 0.4], "m": 2.6, "lopSang": 1}],
+  [6, "", "am", "AT11", {"to": 0.5}],
+  [7.8, "muse", "bay", 0, 1.1],
+  [8.8, "", "rung", 0.6],
+  [8.8, "muse", "dong", "CD48", {"loop": false}],
+  [9, "", "may", "trung", "muse", {"giay": 3, "noi": 0.5}],
+  [9.4, "muse", "mat", "BC13"]
+ ]}

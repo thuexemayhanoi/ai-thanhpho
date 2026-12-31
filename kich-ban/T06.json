@@ -1,0 +1,18 @@
+{"id": "T06", "ten": "Hai nhân vật đối thoại", "set": "BM01", "dai": 12, "vai": {"claude": {"id": "NV01", "x": -0.62, "yaw": 24}, "gpt": {"id": "NV02", "x": 0.6, "yaw": -24}}, "do": {}, "loi": {"c1": ["GT02", "Hôm nay bố mới cưới, lấy đâu ra con?"], "g1": ["GT03", "Anh vừa xưng bố rồi đấy!"]},
+ "dien":[
+  [0, "", "may", "trung", ["claude", "gpt"], {"giay": 4, "day": 0.05}],
+  [0, "", "am", "AT01", {"to": 0.15, "lap": 1, "dai": 12}],
+  [0.5, "claude", "noi", "kich-ban/tieng/T06-c1"],
+  [0.5, "claude", "mat", "BC02", 0.7],
+  [2.2, "", "may", "can", "claude", {"giay": 3}],
+  [3.7, "", "may", "can", "gpt", {"giay": 3}],
+  [3.8, "gpt", "mat", "BC09", 0.8],
+  [3.95, "gpt", "noi", "kich-ban/tieng/T06-g1"],
+  [6.2, "", "may", "trung", ["claude", "gpt"], {"giay": 5}],
+  [6.3, "claude", "mat", "BC08"],
+  [6.4, "claude", "dong", "CD09", {"loop": false}],
+  [7.6, "gpt", "dong", "CD10", {"loop": false}],
+  [8.6, "gpt", "noi", "GT03"],
+  [8.6, "gpt", "dong", "CD04", {"loop": false}],
+  [8.7, "claude", "mat", "BC11"]
+ ]}

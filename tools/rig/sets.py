@@ -37,7 +37,10 @@ def build(n):
         x0,x1,y0,y1=0,W,0,H
         if mask is not None:
             ys,xs=np.where(mask);x0,x1,y0,y1=max(0,xs.min()-6),min(W,xs.max()+7),max(0,ys.min()-6),min(H,ys.max()+7)
-        gx=np.unique(np.r_[np.arange(x0,x1,step),x1-1]).astype(np.float32);gy=np.unique(np.r_[np.arange(y0,y1,step),y1-1]).astype(np.float32);GX,GY=np.meshgrid(gx,gy);iz=cv2.remap(iv.astype(np.float32),GX,GY,cv2.INTER_LINEAR);z=1/iz
+        gx=np.unique(np.r_[np.arange(x0,x1,step),x1-1]).astype(np.float32);gy=np.unique(np.r_[np.arange(y0,y1,step),y1-1]).astype(np.float32)
+        if mask is None:                                                # nới bốn phía bằng ảnh lật gương để máy quay hất lên, quét ngang không hở nền
+            gx=np.r_[np.linspace(-.42*W,-12,18),gx,np.linspace(W+11,1.42*W,18)].astype(np.float32);gy=np.r_[np.linspace(-.85*H,-12,22),gy,np.linspace(H+11,1.35*H,10)].astype(np.float32)
+        GX,GY=np.meshgrid(gx,gy);iz=cv2.remap(iv.astype(np.float32),np.clip(GX,0,W-1),np.clip(GY,0,H-1),cv2.INTER_LINEAR);iz=np.where(GY>H-1,np.maximum((GY-v0)/(CAMH*f),1/46),iz);z=1/iz
         X=(GX-W/2)/f*z;Y=CAMH-(GY-v0)/f*z;V=np.stack([X,Y,ZC-z,(GX-x0)/(x1-x0-1),(GY-y0)/(y1-y0-1)],-1).astype('<f4').reshape(-1,5);r,c=GX.shape;q=np.arange(r*c).reshape(r,c);A,B,C,E=q[:-1,:-1],q[:-1,1:],q[1:,:-1],q[1:,1:];I=np.concatenate([np.stack([A,C,B],-1).reshape(-1,3),np.stack([B,C,E],-1).reshape(-1,3)])
         q3=iz.reshape(-1)[I];cut=q3.max(1)/q3.min(1)<(9 if mask is None else 1.32);I=I[cut]
         if mask is not None:

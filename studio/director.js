@@ -73,6 +73,8 @@ const VIEC={
  voi(D,w,[to,o={}]){/* với tay tới vật hoặc điểm bằng IK */const a=D.A[w],h=o.tay||'R',H=a.hands[h]=a.hands[h]||{w:0,p:[0,0,0]};H.p=null;Object.defineProperty(H,'p',{configurable:true,get:()=>Array.isArray(to)?to:D.P[to]?V.add(D.P[to].pos,Q.rot(D.P[to].rot,V.mul(D.P[to].grip(),D.P[to].scale))):D.A[to]?D.A[to].world('prop'+(o.den||'R')):D.point(to)});D.tween(H,'w',o.w??1,o.giay||.35)},
  thu(D,w,[h='R',s=.4]){const H=D.A[w].hands[h];if(H)D.tween(H,'w',0,s)},
  cam(D,w,[p,h='R',o={}]){D.P[p].path=null;D.P[p].attach(D.A[w],h,o)},trao(D,w,[p,o={}]){const P=D.P[p],h=o.tay||'R',to=D.A[w],a=P.pos.slice();P.hold=null;P.path={a,b:()=>V.sub(to.world('prop'+h),V.mul(P.grip(),P.scale)),t0:D.t,dur:o.giay||.3,arc:o.cung??.05,ease:E,then:()=>P.attach(to,h,o)}},
+ doi(D,w,[a,o={}]){/* đội mũ, đeo kính: gắn vào đỉnh đầu */const A=D.A[a],r=A.r,k=A.bi.head!=null&&r.cuoi.head?(r.cuoi.head[1]-r.khop.head[1])*A.scale:0;D.P[w].path=null;D.P[w].attach(A,A.bi.hat!=null?'hat':'head',{day:1,off:[0,k*(o.cao??.62),.02],...o})},
+ cam_boi(D,w,[a,h='R',o={}]){D.P[w].path=null;D.P[w].attach(D.A[a],h,o)},
  buong(D,w,[v]){D.P[w].release(v||[0,0,0])},nem(D,w,[to,s=.8,o={}]){const P=D.P[w],a=P.pos.slice();P.hold=null;P.path={a,b:Array.isArray(to)?to:()=>D.point(to),t0:D.t,dur:s,arc:o.cung??.8,spin:o.xoay,ease:EASE[o.nhip]||(t=>t),then:o.xong?()=>VIEC[o.xong[0]](D,w,o.xong.slice(1)):null}},
  mo(D,w,[v,s=.5,e]){D.tween(D.P[w],'open',v,s,e)},xoay(D,w,[r,s=.5,e]){D.tween(D.P[w],'rot',Q.euler(...r),s,e)},
  fx(D,w,[id,s=1,o={}]){D.fx.push({id,t0:D.t,dur:s,o})},rung(D,w,[k=1]){D.shake=Math.max(D.shake,k)},toi_den(D,w,[v,s=.4]){D.tween(D.st.post,'fade',v,s)},dem(D,w,[v,s=1]){D.tween(D.st.light,'night',v,s)},lech_mau(D,w,[v,s=.2]){D.tween(D.st.post,'ab',v,s)},

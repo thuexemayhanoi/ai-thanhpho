@@ -18,7 +18,7 @@ class Prop{
   const I=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=j*n+i,A=[p,p+1,p+n,p+n+1];if(!A.some(k=>al[k]>.02||(k+1<n*n&&al[k+1]>.02)))continue;if((mo==='tach'||mo==='nap'||mo==='keo')&&new Set(A.map(k=>this.part[k])).size>1){continue}I.push(p,p+n,p+1,p+1,p+n,p+n+1)}
   this.m=this.stage.mesh(new Uint8Array(vb),new Uint16Array(I));this.tex=this.stage.texture(im);const L=this.L=[{a:this.m.a,n:this.m.n,t:this.tex}];if(mo==='tach'||mo==='nap'||mo==='keo'){/* khe cắt được phủ kín bằng một dải mỏng thuộc phần 1 và 2 */const I2=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const p=j*n+i,A=[p,p+1,p+n,p+n+1];if(A.some(k=>al[k]>.02)&&new Set(A.map(k=>this.part[k])).size>1)I2.push(p,p+n,p+1,p+1,p+n,p+n+1)}this.seam={...this.stage.mesh(new Uint8Array(vb),new Uint16Array(I2)),t:this.tex}}}
  grip(){return[(this.d.cam[0]-.5)*this.w,(1-this.d.cam[1])*this.h,0]}
- attach(actor,hand='R',o={}){this.hold={actor,hand,rot:o.rot||[0,0,0],off:o.off||[0,0,0]};return this}
+ attach(actor,hand='R',o={}){this.hold={actor,hand,rot:o.rot||[0,0,0],off:o.off||[0,0,0],day:o.day};return this}
  release(v){this.hold=null;this.vel=v||null;return this}
  update(dt){this.t+=dt;const mo=this.d.mo,o=clamp(this.open),un=this.un,T=(p,q,s)=>M.trs([p[0]/un,p[1]/un,p[2]/un],q,s),W=this.w,H=this.h,id=T([0,0,0],Q.id()),pv=(px,py,q,off=[0,0,0],s=[1,1,1])=>{const r=V.sub([px,py,0],Q.rot(q,[px*s[0],py*s[1],0]));return T(V.add(r,off),q,s)};let b0=id,b1=id,b2=id;const e=sm(0,1,o);this.glow=0;let extra=Q.id(),lift=0;
   if(mo==='tach'){b1=pv(0,0,Q.euler(0,-10*e,9*e),[-W*.22*e,0,0]);b2=pv(0,0,Q.euler(0,10*e,-9*e),[W*.22*e,0,0])}
@@ -32,7 +32,7 @@ class Prop{
   else if(mo==='bay'){extra=Q.euler(8*Math.sin(this.t*1.9)*e,18*Math.sin(this.t*1.3)*e,10*Math.sin(this.t*1.6)*e);lift=(.12+.05*Math.sin(this.t*2.2))*e*Math.max(.5,H)}
   else{const s=Math.sin(e*Math.PI)*.28;b0=pv(0,0,Q.id(),[0,0,0],[1+s,1-s,1+s])}
   this.mats.set(b0,0);this.mats.set(mo==='cuon'?b0:b1,16);this.mats.set(b2,32);
-  if(this.hold){const h=this.hold,a=h.actor,b='prop'+h.hand,i=a.bi[b],aq=Q.mul(Q.mul(Q.axis([0,1,0],a.yaw),Q.axis([0,0,1],a.lean)),a.gq[i]),q=Q.mul(aq,Q.euler(...h.rot));const wp=a.world(b,V.mul(V.add(h.off,[0,0,.02]),1/a.scale));this.rot=q;this.pos=V.sub(wp,Q.rot(q,V.mul(this.grip(),this.scale)))}
+  if(this.hold){const h=this.hold,a=h.actor,b=a.bi[h.hand]!=null?h.hand:'prop'+h.hand,i=a.bi[b],aq=Q.mul(Q.mul(Q.axis([0,1,0],a.yaw),Q.axis([0,0,1],a.lean)),a.gq[i]),q=Q.mul(aq,Q.euler(...h.rot));const wp=a.world(b,V.mul(V.add(h.off,[0,0,.02]),1/a.scale));this.rot=q;this.pos=V.sub(wp,Q.rot(q,V.mul(h.day?[0,this.h*.06,0]:this.grip(),this.scale)))}
   else if(this.vel){this.vel[1]-=9.8*dt;this.pos=V.add(this.pos,V.mul(this.vel,dt));if(this.pos[1]<0){this.pos[1]=0;if(Math.abs(this.vel[1])<.7){this.vel=null}else{this.vel=[this.vel[0]*.6,-this.vel[1]*.42,this.vel[2]*.6]}}if(this.spin)this.rot=Q.mul(this.rot,Q.euler(this.spin[0]*dt,this.spin[1]*dt,this.spin[2]*dt))}
   const c=[0,H*.5,0],q=Q.mul(this.rot,extra),k=this.scale;this.model=M.trs(V.add(V.add(this.pos,[0,lift,0]),V.sub(Q.rot(this.rot,V.mul(c,k)),Q.rot(q,V.mul(c,k)))),q,[k*un,k*un,k*un]);return this}
  draw(st,o){const gl=st.gl,P=st.p.actor,u=P.u,L=st.light;gl.useProgram(P.p);gl.uniformMatrix4fv(u.uVP,false,o.vp);let m=this.model;if(o.mirror)m=M.mul(new Float32Array([1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1]),m);gl.uniformMatrix4fv(u.uM,false,m);gl.uniformMatrix4fv(u.uB,false,this.mats);const g=this.glow;
