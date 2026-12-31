@@ -46,6 +46,7 @@ precision highp float;layout(location=0) in vec3 aP;layout(location=1) in vec2 a
 const FS_SET=`#version 300 es
 precision highp float;in vec2 vUV;in vec3 vW;uniform sampler2D uT,uS;uniform float uNight,uWarm,uDof,uHasA,uTime,uFocus,uGround;uniform vec4 uSh;out vec4 o;
 void main(){float dz=abs(vW.z-uFocus);float lod=uDof*smoothstep(1.2,9.,dz)*3.2;vec4 t=textureLod(uT,vUV,lod);vec3 c=t.rgb;
+ float ex=max(max(-vUV.x,vUV.x-1.),max(-vUV.y,vUV.y-1.));if(uHasA<.5&&ex>0.){float b=clamp(ex*30.,0.,5.2);c*=.2;for(int i=0;i<8;i++){float a=float(i)*.785+.3;c+=textureLod(uT,vUV+vec2(cos(a),sin(a))*b*(i%2==0?.016:.008),max(lod,b)).rgb*.1;}}
  float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float glow=smoothstep(.72,.98,mx)*smoothstep(.12,.55,mx-mn+.25*step(.95,mn));
  vec3 night=c*vec3(.27,.34,.62)+vec3(.014,.022,.055);night=mix(night,c*vec3(1.08,.98,.86),glow*.9);
  vec3 day=pow(c,vec3(.72))*vec3(1.12,1.06,.95)+vec3(.05,.045,.03);c=mix(c,night,uNight);c=mix(c,day,uWarm);

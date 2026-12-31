@@ -14,7 +14,7 @@
   [4.1, "claude", "mat", "BC11"],
   [4.12, "gpt", "dong", "CD08", {"loop": false}],
   [4.12, "gpt", "mat", "BC02"],
-  [4.15, "tu", "dong", "CD62", {"loop": false}],
+  [4.15, "tu", "dong", "CD08", {"loop": false}],
   [4.2, "tu", "mat", "BC11"],
   [4.2, "mit", "dong", "CD62", {"loop": false}],
   [4.3, "mit", "mat", "BC05"],

@@ -298,6 +298,7 @@ def build(n,dbg=None):
       vai=round(float(sw),1),dau=round(float(hh),1),co=[int(bool(O.get('coat'))),int(bool(O.get('skirt')))])
     fd=json.loads((ROOT/'rig/find.json').read_text()).get(n,{}).get('face')
     if fd:rig['mat']=[[round(p[0],2),round(p[1],2),round(p[2],2)] for p in fd]
+    if n=='VT09':rig['led']={'lop': 'head', 'el': [139.5, 181, 42, 29.5, -8], 'mat': [[126, 182, 10.5], [165, 174, 10.5]], 'mieng': [148.5, 195, 11], 'nghieng': -8, 'vung': [95, 147, 185, 215]}
     WR.close(rig);print(round(time.time()-t0,1),'s',flush=True)
 if __name__=='__main__':
     ids=[a for a in sys.argv[1:] if not a.startswith('-')] or [n for n in JOINTS if (CACHE/f'cast/{n}.png').exists()];dbg=[] if '--dbg' in sys.argv or '--label' in sys.argv else None
