@@ -359,5 +359,27 @@
   "taps": [
    33
   ]
+ },
+ {
+  "id": "BS34",
+  "ten": "Mèo mướp",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI113",
+  "taps": [
+   113
+  ]
+ },
+ {
+  "id": "BS35",
+  "ten": "Chó con vàng",
+  "nhom": "Đạo cụ bổ sung 2026",
+  "dot": "BO_SUNG",
+  "mota": "Nặn khối 3D bằng hàm khoảng cách vì kịch bản cần mà kho 563 mã chưa có.",
+  "lien_quan": "AI139",
+  "taps": [
+   139
+  ]
  }
 ]

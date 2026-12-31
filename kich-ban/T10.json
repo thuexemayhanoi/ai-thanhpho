@@ -1,4 +1,4 @@
-{"id": "T10", "ten": "AI001 · Đám cưới, tia sáng cắt bánh", "set": "BM01", "dai": 14, "vai": {"claude": {"id": "NV01", "x": -0.95, "z": -0.2, "yaw": 26}, "gpt": {"id": "NV02", "x": -0.12, "z": -0.75}, "tu": {"id": "NV12", "x": 1.0, "z": -0.2, "yaw": -24}, "mit": {"id": "NV11", "x": 0.52, "z": -0.95, "yaw": -8}}, "do": {"ban": {"id": "DC01", "x": 0.08, "z": 0.38, "co": 0.62}, "banh": {"id": "DK06", "x": 0.08, "y": 0.62, "z": 0.42, "co": 0.95}, "trong": {"id": "DK30", "an": 1}}, "loi": {"c1": ["GT02", "Từ nay, vợ chồng mình có gì cũng chia đôi…"], "o1": ["GT13", "Ối! Cái ria của tôi thì liên quan gì đến vợ chồng nhà anh?"], "m1": ["GT12", "Hai người vừa mượn ông làm chủ hôn!"]},
+{"id": "T10", "ten": "AI001 · Đám cưới, tia sáng cắt bánh", "set": "BM01", "dai": 14, "vai": {"claude": {"id": "NV01", "x": -0.95, "z": -0.2, "yaw": 26}, "gpt": {"id": "NV02", "x": -0.12, "z": -0.75}, "tu": {"id": "NV12", "x": 1.0, "z": -0.2, "yaw": -24}, "mit": {"id": "NV11", "x": 0.52, "z": -0.95, "yaw": -8}}, "do": {"ban": {"id": "DC01", "x": 0.08, "z": 0.38, "co": 0.62}, "banh": {"id": "DK06", "x": 0.08, "y": 0.62, "z": 0.42, "co": 0.95}}, "loi": {"c1": ["GT02", "Từ nay, vợ chồng mình có gì cũng chia đôi…"], "o1": ["GT13", "Ối! Cái ria của tôi thì liên quan gì đến vợ chồng nhà anh?"], "m1": ["GT12", "Hai người vừa mượn ông làm chủ hôn!"]},
  "dien":[
   [0, "", "may", "toan", ["claude", "tu"], {"giay": 3, "day": 0.08}],
   [0, "", "am", "AT01", {"to": 0.15, "lap": 1, "dai": 14}],
@@ -6,7 +6,7 @@
   [0.4, "claude", "mat", "BC15", 0.6],
   [2.2, "", "may", "can", "claude", {"giay": 2}],
   [3.6, "", "may", "toan", ["claude", "tu"], {"giay": 3, "tay": 0.8}],
-  [3.7, "", "fx", "FX02", 0.9, {"tai": "banh", "m": 1.5, "anh": "trong", "lopSang": 1}],
+  [3.7, "", "fx", "FX02", 0.9, {"tai": "banh", "m": 1.5, "lopSang": 1}],
   [3.7, "", "am", "AT05", {"to": 0.8}],
   [4.05, "", "rung", 1.2],
   [4.05, "banh", "mo", 1, 0.55, "ra"],

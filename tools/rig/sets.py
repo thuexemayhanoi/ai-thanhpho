@@ -39,10 +39,13 @@ def build(n):
             ys,xs=np.where(mask);x0,x1,y0,y1=max(0,xs.min()-6),min(W,xs.max()+7),max(0,ys.min()-6),min(H,ys.max()+7)
         gx=np.unique(np.r_[np.arange(x0,x1,step),x1-1]).astype(np.float32);gy=np.unique(np.r_[np.arange(y0,y1,step),y1-1]).astype(np.float32)
         if mask is None:                                                # nới bốn phía bằng ảnh lật gương để máy quay hất lên, quét ngang không hở nền
-            gx=np.r_[np.linspace(-.42*W,-12,18),gx,np.linspace(W+11,1.42*W,18)].astype(np.float32);gy=np.r_[np.linspace(-.85*H,-12,22),gy,np.linspace(H+11,1.35*H,10)].astype(np.float32)
-        GX,GY=np.meshgrid(gx,gy);iz=cv2.remap(iv.astype(np.float32),np.clip(GX,0,W-1),np.clip(GY,0,H-1),cv2.INTER_LINEAR);iz=np.where(GY>H-1,np.maximum((GY-v0)/(CAMH*f),1/46),iz);z=1/iz
-        X=(GX-W/2)/f*z;Y=CAMH-(GY-v0)/f*z;V=np.stack([X,Y,ZC-z,(GX-x0)/(x1-x0-1),(GY-y0)/(y1-y0-1)],-1).astype('<f4').reshape(-1,5);r,c=GX.shape;q=np.arange(r*c).reshape(r,c);A,B,C,E=q[:-1,:-1],q[:-1,1:],q[1:,:-1],q[1:,1:];I=np.concatenate([np.stack([A,C,B],-1).reshape(-1,3),np.stack([B,C,E],-1).reshape(-1,3)])
-        q3=iz.reshape(-1)[I];cut=q3.max(1)/q3.min(1)<(9 if mask is None else 1.32);I=I[cut]
+            gx=np.r_[np.linspace(-.95*W,-12,30),gx,np.linspace(W+11,1.95*W,30)].astype(np.float32);gy=np.r_[np.linspace(-.95*H,-12,24),gy].astype(np.float32)
+        GX,GY=np.meshgrid(gx,gy);iz=cv2.remap(iv.astype(np.float32),np.clip(GX,0,W-1),np.clip(GY,0,H-1),cv2.INTER_LINEAR);z=1/iz
+        X=(GX-W/2)/f*z;Y=CAMH-(GY-v0)/f*z;Z=ZC-z;UU,VV=(GX-x0)/(x1-x0-1),(GY-y0)/(y1-y0-1)
+        if mask is None:                                                # trải tiếp mặt sàn về phía người xem bằng ảnh sàn lật gương, máy lùi xa không thấy mép sàn
+            t=np.r_[.04,.1,np.arange(.2,3,.2),np.arange(3,10.1,.5)][:,None].astype(np.float32);xb,zb=X[-1:],z[-1:];xe=xb*(1+t*.30);ok=cv2.blur(floor[:,W//8:-W//8].mean(1).astype(np.float32).reshape(-1,1),(1,9)).ravel()>.78;run=int(np.argmin(ok[::-1][3:]))+3 if not ok.all() else H//3;L=float(np.clip(CAMH*f/max(8.,H-1-run*.9-v0)-zb.mean(),.35,3.2));print(n,'sàn lật',round(L,2),'m');tw=L-np.abs(np.mod(t,2*L)-L);ze=zb+tw;X=np.r_[X,xe];Y=np.r_[Y,np.repeat(Y[-1:],len(t),0)*np.maximum(0,1-t*3)];Z=np.r_[Z,Z[-1:]+t];UU=np.r_[UU,(W/2+xe*f/ze)/(W-1)];VV=np.r_[VV,(v0+CAMH*f/ze-(v0+CAMH*f/zb-(H-1))*np.maximum(0,1-tw*1.2))/(H-1)];GX=np.r_[GX,np.repeat(GX[-1:],len(t),0)];iz=np.r_[iz,np.repeat(iz[-1:],len(t),0)]
+        V=np.stack([X,Y,Z,UU,VV],-1).astype('<f4').reshape(-1,5);r,c=GX.shape;q=np.arange(r*c).reshape(r,c);A,B,C,E=q[:-1,:-1],q[:-1,1:],q[1:,:-1],q[1:,1:];I=np.concatenate([np.stack([A,C,B],-1).reshape(-1,3),np.stack([B,C,E],-1).reshape(-1,3)])
+        q3=iz.reshape(-1)[I];I=I[q3.max(1)/q3.min(1)<(1e9 if mask is None else 1.32)]
         if mask is not None:
             keep=cv2.remap(dil(mask,step+1).astype(np.float32),GX,GY,cv2.INTER_NEAREST).reshape(-1)>0;I=I[keep[I].any(1)]
         I=I.astype('<u4');X0,X1,Y0,Y1=x0*4,x1*4,y0*4,y1*4;tex=up[Y0:Y1,X0:X1].astype(np.float32);chg=np.abs(src.astype(int)-im).sum(2)>0

@@ -43,7 +43,10 @@ def khop_mieng(w,j):
 BR={'CD30','CD31','CD32','CD33','CD34','CD35'}
 def vai(i,r):
     g=goc_anh(i);im=cv2.imread(str(OUT/'hinh'/r['hinh']),-1);W,H=r['kich'];g=cv2.resize(g,(W,H),interpolation=cv2.INTER_AREA);m=cv2.erode((im[...,3]>0).astype(np.uint8),np.ones((3,3)))>0
-    c=ncc(im[...,:3],g,m);nt=net(im[...,:3],m)/max(1e-3,net(g,m));k1=L(c,.45,.93)*.75+L(nt,.35,.95)*.25;hs={};nang=[];D=r['dong'];cau=r['loai']=='cau';hop=[d for d in D if (d in BR)==cau] if r['loai'] in('nguoi','cau') else [d for d in D if d not in BR]
+    c=ncc(im[...,:3],g,m);nt=net(im[...,:3],m)/max(1e-3,net(g,m))
+    if c<.75:                                                          # vai bay lơ lửng hoặc đung đưa lệch vài phần trăm: dò lại vị trí khớp nhất
+        q=int(.12*max(W,H));v=cv2.matchTemplate(cv2.copyMakeBorder(g,q,q,q,q,cv2.BORDER_REPLICATE),im[...,:3],cv2.TM_CCOEFF_NORMED,mask=np.repeat(m[...,None].astype(np.uint8),3,2));c=max(c,float(np.nanmax(np.where(np.isfinite(v),v,-1))))
+    k1=L(c,.45,.93)*.75+L(nt,.35,.95)*.25;hs={};nang=[];D=r['dong'];cau=r['loai']=='cau';hop=[d for d in D if (d in BR)==cau] if r['loai'] in('nguoi','cau') else [d for d in D if d not in BR]
     gi=[D[d]['giat'] for d in hop];bi=[D[d]['bien'] for d in hop];tr=[D[d]['truot'] for d in hop if D[d]['truot'] is not None];sa=min([D[d]['san'] for d in hop if D[d]['san']<8] or [0]);nan=sum(D[d]['nan'] for d in D)
     mem=L(np.percentile(gi,95),.11,.02);act=L(np.median(bi),.004,.035 if not cau else .02);tru=L(max(tr or [0]),.008,.0005);lo=max(r['lo'],*[v[1] for v in r['goc'].values()]);quay=np.mean([L(v[0],.45,.8) for v in r['goc'].values()]);k2=mem*.4+act*.3+tru*.15+quay*.15
     M=r['mat'];b=[v for q,v in M['bieu'].items() if q!='BC01'];kh=sorted(M['khau'].values())[::-1];kin=M['chop']==0 and kh[2]==0;k3=L(np.median(b),.01,.12)*.4+L(M['khacNhau'],.003,.03)*.2+L(np.mean(kh[:3]),.005,.09)*.4;k4=L(r['bong'],.004,.02)*.5+L(1-r['dem'],.03,.16)*.5
@@ -121,6 +124,24 @@ def tron():
         for x,sr in S:z=np.interp(np.arange(int(len(x)*48000/sr))*sr/48000,np.arange(len(x)),x)*.355;y[:len(z)]+=z
         o.append(float(np.abs(y).max()))
     return dict(cum=len(o),dinh_lon_nhat=round(max(o),3),vo=int(sum(v>=1 for v in o)))
+def canh_thu():
+    KB=load('kich-ban');S=json.loads((Q/'soi-kich-ban.json').read_text()) if (Q/'soi-kich-ban.json').exists() else {};o={}
+    for i,r in sorted(KB.items()):
+        if r.get('loi'):o[i]=dict(ten=i,trang_thai='HOLD',diem=None,loi=[r['loi']]);continue
+        k=json.loads((ROOT/f'kich-ban/{i}.json').read_text());loi=[];co=[]
+        for t in r['tieng']:
+            p=ROOT/(t+'.wav' if '/' in t else f"{'voices' if t.startswith('GT') else 'audio'}/{t}.wav")
+            if not p.exists():loi.append('thiếu tiếng '+t);continue
+            j=p.with_suffix('.json') if '/' in t else ROOT/f'data/mouth/{t}.json'
+            if j.exists():co.append(khop_mieng(p,j)[0])
+        dv=float(np.median(r['doi'])) if r['doi'] else 0
+        if r['nan']:loi.append('NaN')
+        if r['toi']:loi.append('khung đen')
+        if min(r['doi'] or [0])<.002:loi.append('đứng hình')
+        if r.get('loiTrang'):loi.append('lỗi trang')
+        may=np.mean([L(dv,.02,.3),L(min(r['doi']),.0,.04),L(np.mean(co),.1,.62) if co else TRAN]);s=S.get(i,{});d=round(float(may*.4+s['diem']*.6),2) if s else None
+        o[i]=dict(ten=k['ten'],giay=r['dai'],trang_thai='HOLD' if loi else 'CHƯA SOI HÌNH' if d is None else 'PASS' if d>=NG else 'DƯỚI CHUẨN',diem=d,may=round(float(may),2),soi=s.get('diem'),khop_mieng=round(float(np.mean(co)),3) if co else None,doi_khung=round(dv,3),loi=loi,ghi_chu=s.get('ghi',''))
+    return o
 def tong(k):
     c={a:v for a,v in k.items() if v is not None};w=sum(TS[a] for a in c);return round(sum(v*TS[a] for a,v in c.items())/w,2) if w else None
 def main():
@@ -145,7 +166,7 @@ def main():
             if s.get(t) is not None:ket[t]=round(s[t] if ket[t] is None else ket[t]*.5+s[t]*.5,2)
         nang=nang+s.get('hold',[]);d=tong(ket);can=p not in('AT','GT') and not s
         rec.update(tieu_chi=ket,may=may,soi={t:s[t] for t in TS if t in s},diem=d,do=hs,loi=nang,ghi_chu=s.get('ghi',''),trang_thai='HOLD' if nang else 'CHƯA SOI HÌNH' if can else 'PASS' if d>=NG else 'DƯỚI CHUẨN');R[i]=rec
-    T=tron();ex=dict(nguong=NG,trong_so=TS,tron_am=T,tong={},ma=R)
+    T=tron();KB=canh_thu();print({i:(r['trang_thai'],r['diem']) for i,r in KB.items()});ex=dict(nguong=NG,trong_so=TS,tron_am=T,canh_thu=KB,tong={},ma=R)
     for r in R.values():ex['tong'][r['trang_thai']]=ex['tong'].get(r['trang_thai'],0)+1
     (Q/'diem.json').write_text(json.dumps(ex,ensure_ascii=False,indent=0));print(ex['tong'],T)
     with open(Q/'diem.csv','w',newline='',encoding='utf-8-sig') as f:

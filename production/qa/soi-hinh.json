@@ -1,0 +1,2111 @@
+{
+"BC01": {
+"mat": 8.0
+},
+"BC02": {
+"mat": 8.8
+},
+"BC03": {
+"mat": 8.0
+},
+"BC04": {
+"mat": 8.4
+},
+"BC05": {
+"mat": 8.1
+},
+"BC06": {
+"mat": 8.6
+},
+"BC07": {
+"mat": 8.3
+},
+"BC08": {
+"mat": 7.9
+},
+"BC09": {
+"mat": 7.9
+},
+"BC10": {
+"mat": 8.0
+},
+"BC11": {
+"mat": 8.9
+},
+"BC12": {
+"mat": 8.8
+},
+"BC13": {
+"mat": 8.0
+},
+"BC14": {
+"mat": 8.4
+},
+"BC15": {
+"mat": 8.2
+},
+"BC16": {
+"mat": 7.9
+},
+"BM01": {
+"hinh": 8.4,
+"dong": 7.4,
+"canh": 8.2,
+"ghi": "nghiêng máy quá 16° thấy vệt kéo ở gấu rèm"
+},
+"BM02": {
+"hinh": 8.6,
+"dong": 7.7,
+"canh": 8.4
+},
+"BM03": {
+"hinh": 8.5,
+"dong": 7.4,
+"canh": 8.3
+},
+"BM04": {
+"hinh": 8.7,
+"dong": 7.3,
+"canh": 8.5
+},
+"BM05": {
+"hinh": 8.4,
+"dong": 7.3,
+"canh": 8.2
+},
+"BM06": {
+"hinh": 8.6,
+"dong": 7.5,
+"canh": 8.4,
+"ghi": "mép trái nhòe khi quay 16°"
+},
+"BM07": {
+"hinh": 8.4,
+"dong": 7.0,
+"canh": 8.1
+},
+"BM08": {
+"hinh": 8.5,
+"dong": 7.4,
+"canh": 8.4
+},
+"BS01": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"BS02": {
+"hinh": 7.5,
+"dong": 6.6
+},
+"BS03": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS04": {
+"hinh": 8.3,
+"dong": 7.4
+},
+"BS05": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS06": {
+"hinh": 7.5,
+"dong": 7.6
+},
+"BS07": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS08": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS10": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"BS11": {
+"hinh": 7.5,
+"dong": 7.4
+},
+"BS12": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS13": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"BS14": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"BS15": {
+"hinh": 7.5,
+"dong": 6.6
+},
+"BS16": {
+"hinh": 8.3,
+"dong": 7.8
+},
+"BS18": {
+"hinh": 7.5,
+"dong": 8.3
+},
+"BS19": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"BS20": {
+"hinh": 8.3,
+"dong": 7.4
+},
+"BS22": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"BS23": {
+"hinh": 7.5,
+"dong": 7.0
+},
+"BS24": {
+"hinh": 7.9,
+"dong": 7.4
+},
+"BS25": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"BS26": {
+"hinh": 7.9,
+"dong": 7.8
+},
+"BS27": {
+"hinh": 7.5,
+"dong": 6.6
+},
+"BS28": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS29": {
+"hinh": 7.5,
+"dong": 6.6
+},
+"BS30": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS31": {
+"hinh": 7.5,
+"dong": 7.0
+},
+"BS32": {
+"hinh": 7.5,
+"dong": 7.6
+},
+"BS33": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"BS34": {
+"hinh": 7.1,
+"dong": 7.4,
+"ghi": "mèo nặn khối, kiểu đồ chơi, chưa có lông như vật vẽ"
+},
+"BS35": {
+"hinh": 7.5,
+"dong": 7.4
+},
+"C01": {
+"hinh": 8.6,
+"dong": 7.3,
+"canh": 8.5
+},
+"CD01": {
+"dong": 7.4
+},
+"CD02": {
+"dong": 7.6
+},
+"CD03": {
+"dong": 7.6
+},
+"CD04": {
+"dong": 7.8
+},
+"CD05": {
+"dong": 7.3
+},
+"CD06": {
+"dong": 7.4
+},
+"CD07": {
+"dong": 7.6
+},
+"CD08": {
+"dong": 7.7
+},
+"CD09": {
+"dong": 7.3
+},
+"CD10": {
+"dong": 7.2
+},
+"CD11": {
+"dong": 7.4
+},
+"CD12": {
+"dong": 7.0
+},
+"CD13": {
+"dong": 7.7
+},
+"CD14": {
+"dong": 7.2
+},
+"CD15": {
+"dong": 7.1
+},
+"CD16": {
+"dong": 7.4
+},
+"CD17": {
+"dong": 7.4
+},
+"CD18": {
+"dong": 7.0
+},
+"CD19": {
+"dong": 7.4
+},
+"CD20": {
+"dong": 7.4
+},
+"CD21": {
+"dong": 7.4
+},
+"CD22": {
+"dong": 7.2
+},
+"CD23": {
+"dong": 7.6
+},
+"CD24": {
+"dong": 7.2
+},
+"CD25": {
+"dong": 6.6,
+"ghi": "vặn núm: cử động nhỏ, cần cảnh cận"
+},
+"CD26": {
+"dong": 7.5
+},
+"CD27": {
+"dong": 7.0
+},
+"CD28": {
+"dong": 7.8
+},
+"CD29": {
+"dong": 7.0
+},
+"CD30": {
+"dong": 7.4
+},
+"CD31": {
+"dong": 7.6
+},
+"CD32": {
+"dong": 7.4
+},
+"CD33": {
+"dong": 7.6
+},
+"CD34": {
+"dong": 7.4
+},
+"CD35": {
+"dong": 7.2
+},
+"CD36": {
+"dong": 7.6
+},
+"CD37": {
+"dong": 7.7
+},
+"CD38": {
+"dong": 7.2
+},
+"CD39": {
+"dong": 7.0
+},
+"CD40": {
+"dong": 7.2
+},
+"CD41": {
+"dong": 7.4
+},
+"CD42": {
+"dong": 7.6
+},
+"CD43": {
+"dong": 7.2
+},
+"CD44": {
+"dong": 7.6
+},
+"CD45": {
+"dong": 7.0,
+"ghi": "ngã ngồi đọc được, chưa có pha chống tay"
+},
+"CD46": {
+"dong": 8.0
+},
+"CD47": {
+"dong": 7.6
+},
+"CD48": {
+"dong": 7.4
+},
+"CD49": {
+"dong": 7.7
+},
+"CD50": {
+"dong": 7.5
+},
+"CD51": {
+"dong": 7.4
+},
+"CD52": {
+"dong": 7.2
+},
+"CD53": {
+"dong": 7.6
+},
+"CD54": {
+"dong": 7.2
+},
+"CD55": {
+"dong": 7.2
+},
+"CD56": {
+"dong": 7.2
+},
+"CD57": {
+"dong": 7.3
+},
+"CD58": {
+"dong": 7.7
+},
+"CD59": {
+"dong": 7.2
+},
+"CD60": {
+"dong": 6.8,
+"ghi": "gục ngủ còn nông"
+},
+"CD61": {
+"dong": 7.4
+},
+"CD62": {
+"dong": 7.6
+},
+"CD63": {
+"dong": 7.4
+},
+"CD64": {
+"dong": 7.4
+},
+"CD65": {
+"dong": 7.2
+},
+"CD66": {
+"dong": 7.3
+},
+"CD67": {
+"dong": 7.8
+},
+"CD68": {
+"dong": 7.6
+},
+"CD69": {
+"dong": 7.7
+},
+"CD70": {
+"dong": 7.5
+},
+"CD71": {
+"dong": 7.6
+},
+"CD72": {
+"dong": 7.0
+},
+"CT002": {
+"hinh": 9.0,
+"dong": 7.0
+},
+"CT005": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT006": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT007": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT009": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT010": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT012": {
+"hinh": 7.1,
+"dong": 7.0,
+"ghi": "tia laser còn kéo theo quầng xanh sẫm"
+},
+"CT013": {
+"hinh": 8.6,
+"dong": 7.4
+},
+"CT014": {
+"hinh": 8.6,
+"dong": 7.4
+},
+"CT015": {
+"hinh": 9.0,
+"dong": 8.0
+},
+"CT016": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT023": {
+"hinh": 8.8,
+"dong": 7.4
+},
+"CT025": {
+"hinh": 8.8,
+"dong": 7.2
+},
+"CT028": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT030": {
+"hinh": 8.6,
+"dong": 7.4
+},
+"CT031": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT033": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT035": {
+"hinh": 7.5,
+"dong": 7.0
+},
+"CT036": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT039": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT040": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT042": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT044": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT046": {
+"hinh": 8.6,
+"dong": 7.4
+},
+"CT047": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT049": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT050": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT052": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT056": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT057": {
+"hinh": 9.0,
+"dong": 6.6
+},
+"CT060": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT062": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"CT064": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"CT067": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT069": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"CT071": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT072": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"CT073": {
+"hinh": 8.6,
+"dong": 8.0
+},
+"CT075": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"CT076": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT077": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT078": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"CT079": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT080": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"CT081": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"CT082": {
+"hinh": 7.9,
+"dong": 7.0
+},
+"CT083": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT084": {
+"hinh": 8.8,
+"dong": 7.4
+},
+"CT085": {
+"hinh": 7.5,
+"dong": 7.0
+},
+"CT086": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"CT087": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT088": {
+"hinh": 7.5,
+"dong": 7.0,
+"ghi": "chòm sao có quầng tối"
+},
+"CT089": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT090": {
+"hinh": 8.3,
+"dong": 7.2
+},
+"CT091": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT093": {
+"hinh": 9.0,
+"dong": 8.2
+},
+"CT094": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"CT095": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT096": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT097": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT098": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT102": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT103": {
+"hinh": 8.6,
+"dong": 8.0
+},
+"CT104": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT106": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT108": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT111": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT113": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT114": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT115": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"CT117": {
+"hinh": 8.6,
+"dong": 8.3
+},
+"CT118": {
+"hinh": 8.3,
+"dong": 7.6
+},
+"CT119": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT121": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT122": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT124": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT125": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT128": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT129": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT131": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"CT133": {
+"hinh": 7.9,
+"dong": 8.0
+},
+"CT134": {
+"hinh": 7.9,
+"dong": 7.0
+},
+"CT135": {
+"hinh": 9.0,
+"dong": 8.2
+},
+"CT136": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"CT137": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"CT138": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT139": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT141": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT142": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT143": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT145": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"CT146": {
+"hinh": 9.0,
+"dong": 8.2
+},
+"CT147": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT148": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT152": {
+"hinh": 7.9,
+"dong": 7.0
+},
+"CT156": {
+"hinh": 7.5,
+"dong": 7.2
+},
+"CT157": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT159": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT161": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT165": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT169": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT170": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"CT171": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT172": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT173": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT174": {
+"hinh": 7.1,
+"dong": 6.8,
+"ghi": "bóng đen bị cắt ngang dưới ống quần"
+},
+"CT175": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT180": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"CT181": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT182": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT184": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT185": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT186": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT187": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT188": {
+"hinh": 8.3,
+"dong": 7.8
+},
+"CT189": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT190": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"CT192": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT194": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"CT195": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"CT197": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT202": {
+"hinh": 7.9,
+"dong": 6.6
+},
+"CT205": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"CT206": {
+"hinh": 8.8,
+"dong": 7.4
+},
+"CT209": {
+"hinh": 8.6,
+"dong": 8.2
+},
+"CT210": {
+"hinh": 8.3,
+"dong": 7.8
+},
+"CT213": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT214": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT215": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"CT216": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT217": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"CT218": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT219": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"CT221": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT223": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"CT226": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"CT228": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT230": {
+"hinh": 7.9,
+"dong": 7.8
+},
+"CT231": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT234": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"CT235": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT241": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"CT242": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT243": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"CT245": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"CT246": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"CT249": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DC01": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC02": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"DC03": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"DC04": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC05": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"DC06": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DC07": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"DC08": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"DC09": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DC10": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DC11": {
+"hinh": 8.3,
+"dong": 7.8
+},
+"DC12": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"DC13": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"DC14": {
+"hinh": 8.3,
+"dong": 8.0
+},
+"DC15": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC16": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"DC17": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC18": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"DC19": {
+"hinh": 8.8,
+"dong": 8.2
+},
+"DC20": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC21": {
+"hinh": 8.6,
+"dong": 7.4
+},
+"DC22": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC23": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC24": {
+"hinh": 8.8,
+"dong": 7.9
+},
+"DC25": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"DC26": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC27": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC28": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC29": {
+"hinh": 8.8,
+"dong": 7.2
+},
+"DC30": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"DC31": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC32": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"DC33": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"DC34": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"DC35": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"DC36": {
+"hinh": 9.0,
+"dong": 8.2
+},
+"DC37": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC38": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DC39": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DC40": {
+"hinh": 8.3,
+"dong": 7.2
+},
+"DC41": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"DC42": {
+"hinh": 9.0,
+"dong": 6.6
+},
+"DC43": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"DC45": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"DC46": {
+"hinh": 8.6,
+"dong": 6.8
+},
+"DK01": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK02": {
+"hinh": 8.6,
+"dong": 8.2
+},
+"DK03": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"DK04": {
+"hinh": 8.8,
+"dong": 7.2
+},
+"DK05": {
+"hinh": 8.8,
+"dong": 8.2
+},
+"DK06": {
+"hinh": 9.0,
+"dong": 8.4
+},
+"DK07": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK08": {
+"hinh": 7.9,
+"dong": 7.0
+},
+"DK09": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK10": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DK11": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK12": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK13": {
+"hinh": 8.8,
+"dong": 8.2
+},
+"DK14": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK15": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"DK16": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK17": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"DK18": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"DK19": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK20": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK21": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"DK22": {
+"hinh": 9.0,
+"dong": 6.6
+},
+"DK23": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK24": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DK25": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK26": {
+"hinh": 7.9,
+"dong": 8.4
+},
+"DK27": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK28": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK29": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK30": {
+"hinh": 8.8,
+"dong": 7.8
+},
+"DK31": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK32": {
+"hinh": 8.6,
+"dong": 7.8
+},
+"DK33": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"DK34": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK35": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DK36": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK37": {
+"hinh": 8.3,
+"dong": 7.2
+},
+"DK38": {
+"hinh": 9.0,
+"dong": 7.9
+},
+"DK39": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"DK40": {
+"hinh": 8.6,
+"dong": 8.2
+},
+"DK41": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DK42": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK43": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DK44": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"DK45": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK46": {
+"hinh": 9.0,
+"dong": 7.6
+},
+"DK47": {
+"hinh": 9.0,
+"dong": 7.4
+},
+"DK48": {
+"hinh": 8.8,
+"dong": 7.2
+},
+"DK49": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK50": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"DK51": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK52": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK53": {
+"hinh": 8.8,
+"dong": 7.0
+},
+"DK54": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK55": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"DK56": {
+"hinh": 8.8,
+"dong": 7.2
+},
+"DK57": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"DK58": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK59": {
+"hinh": 8.8,
+"dong": 8.2
+},
+"DK60": {
+"hinh": 8.6,
+"dong": 6.6
+},
+"DK61": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"DK62": {
+"hinh": 8.3,
+"dong": 7.2
+},
+"DK63": {
+"hinh": 8.8,
+"dong": 7.4
+},
+"DK64": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK65": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK66": {
+"hinh": 8.6,
+"dong": 7.2
+},
+"DK67": {
+"hinh": 8.8,
+"dong": 6.6
+},
+"DK68": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK69": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"DK70": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"DK71": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK72": {
+"hinh": 8.6,
+"dong": 7.0
+},
+"DK73": {
+"hinh": 8.6,
+"dong": 7.6
+},
+"DK74": {
+"hinh": 8.6,
+"dong": 8.2
+},
+"DK75": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"DK76": {
+"hinh": 8.8,
+"dong": 7.2
+},
+"DK77": {
+"hinh": 8.3,
+"dong": 7.0
+},
+"DK78": {
+"hinh": 8.3,
+"dong": 6.6
+},
+"DK79": {
+"hinh": 9.0,
+"dong": 7.2
+},
+"DK80": {
+"hinh": 8.8,
+"dong": 7.6
+},
+"FX01": {
+"hinh": 7.6,
+"dong": 7.8
+},
+"FX02": {
+"hinh": 8.3,
+"dong": 8.0
+},
+"FX03": {
+"hinh": 8.0,
+"dong": 7.6
+},
+"FX04": {
+"hinh": 8.4,
+"dong": 7.9
+},
+"FX05": {
+"hinh": 7.6,
+"dong": 7.7
+},
+"FX06": {
+"hinh": 7.8,
+"dong": 7.8
+},
+"FX07": {
+"hinh": 7.8,
+"dong": 7.8
+},
+"FX08": {
+"hinh": 8.1,
+"dong": 7.9
+},
+"FX09": {
+"hinh": 7.8,
+"dong": 7.7
+},
+"FX10": {
+"hinh": 7.6,
+"dong": 7.4
+},
+"FX11": {
+"hinh": 8.4,
+"dong": 7.6
+},
+"FX12": {
+"hinh": 8.3,
+"dong": 7.8
+},
+"FX13": {
+"hinh": 8.0,
+"dong": 7.5
+},
+"FX14": {
+"hinh": 7.9,
+"dong": 7.7
+},
+"FX15": {
+"hinh": 8.1,
+"dong": 7.9
+},
+"FX16": {
+"hinh": 7.9,
+"dong": 7.8
+},
+"FX17": {
+"hinh": 7.3,
+"dong": 7.4
+},
+"FX18": {
+"hinh": 8.3,
+"dong": 7.8
+},
+"FX19": {
+"hinh": 7.9,
+"dong": 7.7
+},
+"FX20": {
+"hinh": 8.6,
+"dong": 8.3
+},
+"FX21": {
+"hinh": 8.4,
+"dong": 8.0
+},
+"FX22": {
+"hinh": 8.0,
+"dong": 7.8
+},
+"FX23": {
+"hinh": 7.4,
+"dong": 7.4
+},
+"FX24": {
+"hinh": 8.4,
+"dong": 8.0
+},
+"FX25": {
+"hinh": 8.3,
+"dong": 8.0
+},
+"FX26": {
+"hinh": 8.2,
+"dong": 8.0
+},
+"FX27": {
+"hinh": 8.4,
+"dong": 7.9
+},
+"FX28": {
+"hinh": 7.9,
+"dong": 7.8
+},
+"FX29": {
+"hinh": 7.8,
+"dong": 7.6
+},
+"FX30": {
+"hinh": 7.8,
+"dong": 7.6
+},
+"FX31": {
+"hinh": 8.0,
+"dong": 7.9
+},
+"FX32": {
+"hinh": 7.9,
+"dong": 7.6
+},
+"FX33": {
+"hinh": 8.2,
+"dong": 7.9
+},
+"FX34": {
+"hinh": 8.2,
+"dong": 7.9
+},
+"FX35": {
+"hinh": 7.7,
+"dong": 7.7
+},
+"FX36": {
+"hinh": 7.8,
+"dong": 7.8
+},
+"FX37": {
+"hinh": 7.9,
+"dong": 7.7
+},
+"FX38": {
+"hinh": 8.5,
+"dong": 7.8
+},
+"FX39": {
+"hinh": 8.3,
+"dong": 7.9
+},
+"FX40": {
+"hinh": 8.6,
+"dong": 7.7
+},
+"FX41": {
+"hinh": 7.8,
+"dong": 7.7
+},
+"FX42": {
+"hinh": 7.8,
+"dong": 7.7
+},
+"FX43": {
+"hinh": 8.1,
+"dong": 7.6
+},
+"FX44": {
+"hinh": 8.1,
+"dong": 7.4
+},
+"FX45": {
+"hinh": 7.0,
+"dong": 7.2
+},
+"FX46": {
+"hinh": 8.0,
+"dong": 7.7
+},
+"FX47": {
+"hinh": 7.7,
+"dong": 7.7
+},
+"FX48": {
+"hinh": 8.0,
+"dong": 7.9
+},
+"KD01": {
+"hinh": 8.4,
+"dong": 7.6
+},
+"KD02": {
+"hinh": 8.4,
+"dong": 7.9
+},
+"KD03": {
+"hinh": 8.2,
+"dong": 7.4
+},
+"KD04": {
+"hinh": 8.3,
+"dong": 7.6
+},
+"KD05": {
+"hinh": 8.4,
+"dong": 7.6
+},
+"KD06": {
+"hinh": 8.5,
+"dong": 7.3
+},
+"KD07": {
+"hinh": 8.4,
+"dong": 7.7
+},
+"KD08": {
+"hinh": 8.3,
+"dong": 7.2
+},
+"KD09": {
+"hinh": 8.2,
+"dong": 7.5
+},
+"KD10": {
+"hinh": 8.0,
+"dong": 7.4
+},
+"KD11": {
+"hinh": 8.4,
+"dong": 7.6
+},
+"KD12": {
+"hinh": 8.2,
+"dong": 7.5
+},
+"NV01": {
+"hinh": 8.5,
+"dong": 7.4,
+"mat": 7.8,
+"canh": 8.2,
+"ghi": "tóc hơi vệt khi quay đầu quá 30°"
+},
+"NV02": {
+"hinh": 8.3,
+"dong": 7.8,
+"mat": 8.1,
+"canh": 8.2,
+"ghi": "tay trái chỉ cử động trong 8°"
+},
+"NV03": {
+"hinh": 8.6,
+"dong": 7.8,
+"mat": 8.2,
+"canh": 8.4,
+"ghi": "tay trái chỉ cử động trong 14°"
+},
+"NV04": {
+"hinh": 8.5,
+"dong": 8.0,
+"mat": 7.2,
+"canh": 8.2,
+"ghi": "kính che mắt nên diễn bằng miệng và thân"
+},
+"NV05": {
+"hinh": 8.5,
+"dong": 7.8,
+"mat": 7.9,
+"canh": 8.4
+},
+"NV06": {
+"hinh": 8.5,
+"dong": 6.0,
+"mat": 8.2,
+"canh": 8.4,
+"ghi": "tay đan sẵn trong tranh gốc nên khóa tay, chỉ diễn thân, đầu, mặt và chân",
+"hold": [
+"tay khóa theo dáng tranh gốc, chưa vung tay hay cầm đồ được"
+]
+},
+"NV07": {
+"hinh": 8.1,
+"dong": 7.0,
+"mat": 7.4,
+"canh": 8.0
+},
+"NV08": {
+"hinh": 8.2,
+"dong": 6.1,
+"mat": 7.2,
+"canh": 8.0,
+"ghi": "áo choàng dài, tay cầm đồng hồ cát chỉ nhúc nhích nhẹ; tay phải chỉ cử động trong 8°"
+},
+"NV09": {
+"hinh": 8.4,
+"dong": 7.6,
+"mat": 7.7,
+"canh": 8.3,
+"ghi": "tay phải chỉ cử động trong 22°"
+},
+"NV10": {
+"hinh": 8.4,
+"dong": 7.0,
+"mat": 7.9,
+"canh": 8.1,
+"ghi": "tay trái chỉ cử động trong 8°"
+},
+"NV11": {
+"hinh": 9.0,
+"dong": 8.4,
+"mat": 9.0,
+"canh": 8.6,
+"ghi": "tay phải chỉ cử động trong 32°"
+},
+"NV12": {
+"hinh": 8.9,
+"dong": 6.4,
+"mat": 8.9,
+"canh": 8.4,
+"ghi": "khoanh tay cố định, không cầm đồ được",
+"hold": [
+"tay khóa theo dáng tranh gốc, chưa vung tay hay cầm đồ được"
+]
+},
+"NV13": {
+"hinh": 8.3,
+"dong": 7.6,
+"mat": 7.8,
+"canh": 8.2
+},
+"NĐ01": {
+"hinh": 8.7,
+"dong": 7.4,
+"canh": 8.5
+},
+"NĐ02": {
+"hinh": 8.6,
+"dong": 7.6,
+"canh": 8.5
+},
+"NĐ03": {
+"hinh": 8.8,
+"dong": 7.5,
+"canh": 8.6
+},
+"NĐ04": {
+"hinh": 8.6,
+"dong": 7.3,
+"canh": 8.4
+},
+"NĐ05": {
+"hinh": 8.6,
+"dong": 7.2,
+"canh": 8.4
+},
+"VT01": {
+"hinh": 8.9,
+"dong": 8.3,
+"mat": 8.7,
+"canh": 8.3,
+"hold": [
+"hai tay chỉ cử động an toàn trong 22° và 32° quanh dáng tranh gốc"
+]
+},
+"VT02": {
+"hinh": 8.6,
+"dong": 6.2,
+"mat": 8.2,
+"canh": 8.2,
+"ghi": "hai tay giữ túi, không vung tay",
+"hold": [
+"tay khóa theo dáng tranh gốc, chưa vung tay hay cầm đồ được"
+]
+},
+"VT03": {
+"hinh": 8.6,
+"dong": 6.2,
+"mat": 8.0,
+"canh": 8.2,
+"ghi": "tay ôm sách, không vung tay",
+"hold": [
+"tay khóa theo dáng tranh gốc, chưa vung tay hay cầm đồ được"
+]
+},
+"VT04": {
+"hinh": 8.6,
+"dong": 7.8,
+"mat": 8.5,
+"canh": 8.2,
+"ghi": "tay phải chỉ cử động trong 8°"
+},
+"VT05": {
+"hinh": 8.5,
+"dong": 7.5,
+"mat": 7.8,
+"canh": 8.2
+},
+"VT06": {
+"hinh": 8.5,
+"dong": 7.5,
+"mat": 7.0,
+"canh": 8.2
+},
+"VT07": {
+"hinh": 8.3,
+"dong": 6.5,
+"mat": 7.7,
+"canh": 8.1,
+"ghi": "tay cầm ấm và giỏ nên biên độ nhỏ",
+"hold": [
+"hai tay chỉ cử động an toàn trong 8° và 8° quanh dáng tranh gốc"
+]
+},
+"VT08": {
+"hinh": 8.8,
+"dong": 7.2,
+"mat": 7.6,
+"canh": 8.3
+},
+"VT09": {
+"hinh": 8.7,
+"dong": 6.9,
+"mat": 8.2,
+"canh": 8.3,
+"hold": [
+"hai tay chỉ cử động an toàn trong 32° và 22° quanh dáng tranh gốc"
+]
+},
+"VT10": {
+"hinh": 8.6,
+"dong": 8.0,
+"mat": 8.1,
+"canh": 8.2
+},
+"VT11": {
+"hinh": 8.5,
+"dong": 7.6,
+"mat": 8.0,
+"canh": 8.2,
+"ghi": "tay trái chỉ cử động trong 8°"
+},
+"VT12": {
+"hinh": 8.5,
+"dong": 7.3,
+"mat": 6.5,
+"canh": 8.2,
+"ghi": "mặt nạ kín, diễn bằng đầu và vai"
+},
+"VT13": {
+"hinh": 8.6,
+"dong": 8.0,
+"mat": 8.6,
+"canh": 8.2,
+"ghi": "tay trái chỉ cử động trong 32°"
+},
+"VT14": {
+"hinh": 8.5,
+"dong": 7.7,
+"mat": 8.2,
+"canh": 8.2
+},
+"VT15": {
+"hinh": 8.4,
+"dong": 6.5,
+"mat": 7.3,
+"canh": 8.1,
+"ghi": "hai tay ôm rổ rau; tay trái chỉ cử động trong 14°"
+},
+"VT16": {
+"hinh": 8.4,
+"dong": 7.3,
+"mat": 7.9,
+"canh": 8.1,
+"hold": [
+"hai tay chỉ cử động an toàn trong 8° và 8° quanh dáng tranh gốc"
+]
+},
+"VT17": {
+"hinh": 8.6,
+"dong": 7.6,
+"mat": 6.5,
+"canh": 8.2,
+"ghi": "kính mũ kín, diễn bằng đầu và vai",
+"hold": [
+"hai tay chỉ cử động an toàn trong 22° và 32° quanh dáng tranh gốc"
+]
+},
+"VT18": {
+"hinh": 8.6,
+"dong": 7.7,
+"mat": 8.1,
+"canh": 8.2,
+"ghi": "tay phải chỉ cử động trong 8°"
+},
+"VT19": {
+"hinh": 8.5,
+"dong": 7.3,
+"mat": 7.7,
+"canh": 8.2,
+"hold": [
+"hai tay chỉ cử động an toàn trong 22° và 8° quanh dáng tranh gốc"
+]
+},
+"VT20": {
+"hinh": 8.5,
+"dong": 7.7,
+"mat": 7.9,
+"canh": 8.2
+},
+"VT21": {
+"hinh": 8.7,
+"dong": 7.9,
+"mat": 8.4,
+"canh": 8.2
+},
+"VT22": {
+"hinh": 8.7,
+"dong": 7.4,
+"mat": 7.9,
+"canh": 8.4,
+"hold": [
+"hai tay chỉ cử động an toàn trong 8° và 8° quanh dáng tranh gốc"
+]
+},
+"VT23": {
+"hinh": 8.6,
+"dong": 7.8,
+"mat": 8.2,
+"canh": 8.2,
+"ghi": "tay trái chỉ cử động trong 32°"
+},
+"VT24": {
+"hinh": 8.5,
+"dong": 7.8,
+"mat": 8.1,
+"canh": 8.2,
+"ghi": "tay phải chỉ cử động trong 8°"
+},
+"VT25": {
+"hinh": 8.5,
+"dong": 6.7,
+"mat": 7.1,
+"canh": 8.2,
+"ghi": "tay giữ kèn",
+"hold": [
+"hai tay chỉ cử động an toàn trong 32° và 8° quanh dáng tranh gốc"
+]
+},
+"VT26": {
+"hinh": 8.3,
+"dong": 6.9,
+"mat": 7.8,
+"canh": 8.1
+},
+"VT27": {
+"hinh": 8.3,
+"dong": 6.1,
+"mat": 7.0,
+"canh": 8.1,
+"ghi": "khoanh tay cố định, đeo kính đen",
+"hold": [
+"tay khóa theo dáng tranh gốc, chưa vung tay hay cầm đồ được"
+]
+},
+"VT28": {
+"hinh": 8.6,
+"dong": 7.7,
+"mat": 8.3,
+"canh": 8.2,
+"ghi": "tay trái chỉ cử động trong 8°"
+}
+}

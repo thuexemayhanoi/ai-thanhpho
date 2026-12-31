@@ -31,7 +31,30 @@ Các ảnh toàn thân dùng để đối chiếu tạo hình và lập bảng p
 |---|---|---|
 | ![Mít và chiếc bánh](art/scenes/AI001.webp) | ![Ông Tú và khủng long](art/scenes/AI026.webp) | ![Muse, Gemini và Cầu Đồng Bộ](art/scenes/AI225.webp) |
 
-## Phòng duyệt
+## Phim trường chuyển động
+
+[truong-quay.html](truong-quay.html) cho 41 nhân vật diễn trực tiếp bằng WebGL: đi, chạy, đấm, bay, nói khớp miệng, đổi nét mặt. Có thẻ riêng để thử từng bối cảnh, đạo cụ, kỹ xảo, âm thanh, giọng và 12 cảnh thử. Trang cần chạy qua máy chủ cục bộ:
+
+```sh
+python -m http.server 8765 --bind 127.0.0.1
+# rồi mở http://127.0.0.1:8765/truong-quay.html
+```
+
+Nhân vật dựng từ chính ảnh gốc đã duyệt: phóng nét ×4, tách nền, đo độ sâu, chia lớp, gắn khung 30 xương. Chạy hoàn toàn trên CPU, không gọi API trả phí. Chưa sản xuất video nào.
+
+| Việc | Lệnh |
+|---|---|
+| Nạp và chạy trọn một cảnh | `node tools/chay.mjs kich-ban/T10.json` |
+| Đo lại tài sản | `node tools/qa/do.mjs vai` (hoặc `canh`, `dao-cu`, `ky-xao`, `kich-ban`) |
+| Chấm điểm | `python3 tools/qa/cham.py` |
+| Dựng lại bảng Master Matrix | `python3 tools/matrix.py` |
+| Dựng lại nhân vật, bối cảnh, đạo cụ | `tools/rig/` (cần mô hình mở Real-ESRGAN, ISNet, Depth Anything V2) |
+
+[Master Matrix](production/MASTER-MATRIX.xlsx) ghi đường dẫn, tập sử dụng, điểm QA và trạng thái của 595 mã, tình trạng 250 tập và phần còn thiếu. Điểm là trung bình của máy đo và Claude soi hình; âm thanh, giọng nói chưa có người nghe duyệt.
+
+## Phòng duyệt ảnh tĩnh
+
+Bảng dưới đây mô tả bộ ảnh gốc trước khi gắn khung xương.
 
 Tải bản [ZIP của main](https://github.com/thuexemayhanoi/ai-thanhpho/archive/refs/heads/main.zip), giải nén và mở [index.html](index.html). Chọn tập, nhóm hoặc tìm theo mã. Nhấn thẻ để xem ảnh lớn, phát tiếng hoặc thử thông số chuyển động. Để tải riêng ảnh từ bảng ghép, có thể chạy `python -m http.server 8765 --bind 127.0.0.1` từ thư mục dự án, rồi mở [phòng duyệt trên máy](http://127.0.0.1:8765). Lệnh `python tools/offline.py Phong-Duyet-AI.html` đóng gói một tệp tự chứa.
 

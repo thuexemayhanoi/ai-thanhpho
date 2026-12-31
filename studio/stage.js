@@ -29,7 +29,7 @@ void main(){vec3 p=vec3(aP.xy,mix(aP.z,aP.w,uBack))*.0625;vec3 n=aN.xyz;if(uBack
  gl_Position=uVP*w;}`;
 const FS_ACTOR=`#version 300 es
 precision highp float;in vec2 vUV;in vec3 vN,vN0,vW;in float vH;uniform sampler2D uT;uniform float uBack,uMode,uFade,uNight,uAlpha,uBlurry;uniform vec3 uKey,uKeyC,uAmb,uRimC,uEye;uniform vec4 uTint;out vec4 o;
-void main(){float st=smoothstep(.6,.12,abs(vN0.z)/max(length(vN0),.01));vec4 t=texture(uT,vUV,uBlurry+st*3.);float a=t.a;
+void main(){float st=smoothstep(.6,.12,abs(vN0.z)/max(length(vN0),.01));vec2 ts=vec2(textureSize(uT,0)),gx=dFdx(vUV)*ts,gy=dFdy(vUV)*ts;float ga=dot(gx,gx),gb=dot(gx,gy),gc=dot(gy,gy),gm=(ga+gc)*.5,gd=sqrt(max(gm*gm-(ga*gc-gb*gb),0.)),keo=clamp(.5*log2((gm+gd)/max(gm-gd,1e-4*(gm+gd)))-1.3,0.,4.5);vec4 t=texture(uT,vUV,uBlurry+max(st*3.,keo));if(keo>0.)t.a=texture(uT,vUV,uBlurry+st*3.).a;float a=t.a;
  if(uMode>1.5){if(a<.4)discard;o=vec4(1.);return;}
  float e=max(fwidth(a),.02);a=clamp((a-.42)/e+.5,0.,1.);if(a<.03)discard;
  vec3 N=normalize(vN),N0=normalize(vN0),Vv=normalize(uEye-vW);

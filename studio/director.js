@@ -6,10 +6,10 @@ const V=V3,Q=Quat,rad=Math.PI/180,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),l
 const angle=a=>((a+540)%360+360)%360-180;
 class Director{
  constructor(stage,over){this.st=stage;this.over=over;this.base='';this.audio=null;this.dt=1/60}
- async load(k,base=''){this.k=k;this.base=base;const st=this.st;await st.loadSet(k.set,base);this.A={};this.P={};this.mouth={};
-  await Promise.all([...Object.entries(k.vai||{}).map(async([n,c])=>{this.A[n]=await Actor.load(st,c.id,base)}),...Object.entries(k.do||{}).map(async([n,c])=>{this.P[n]=await Prop.load(st,c.id,base)})]);
-  for(const e of k.dien)if(e[2]==='noi'){const g=e[3];if(!this.mouth[g])this.mouth[g]=await(await fetch(base+(g.includes('/')?g+'.json':'data/mouth/'+g+'.json'))).json()}
-  this.ev=k.dien.map((e,i)=>[...e]).sort((a,b)=>a[0]-b[0]);this.reset();return this}
+ async load(k,base=''){const st=this.st,lan=this.lan=(this.lan||0)+1,vai={},do_={},mieng={};await st.loadSet(k.set,base);
+  await Promise.all([...Object.entries(k.vai||{}).map(async([n,c])=>{vai[n]=await Actor.load(st,c.id,base)}),...Object.entries(k.do||{}).map(async([n,c])=>{do_[n]=await Prop.load(st,c.id,base)})]);
+  for(const e of k.dien)if(e[2]==='noi'){const g=e[3];if(!mieng[g])mieng[g]=await(await fetch(base+(g.includes('/')?g+'.json':'data/mouth/'+g+'.json'))).json()}
+  if(lan!==this.lan)return this;Object.assign(this,{k,base,A:vai,P:do_,mouth:mieng});this.ev=k.dien.map((e,i)=>[...e]).sort((a,b)=>a[0]-b[0]);this.reset();return this}
  reset(){const st=this.st,k=this.k;this.t=0;this.i=0;this.tw=[];this.fx=[];this.sub=null;this.cue=[];this.shake=0;this.walk={};this.spk=null;st.light.night=k.dem||0;st.light.warm=0;st.reflect=k.san??st.set.san;Object.assign(st.post,{fade:0,ab:0,sat:1.06,con:1.05,bloom:.55,vig:.42});st.dof=.55;
   for(const[n,c]of Object.entries(k.vai||{})){const a=this.A[n];Object.assign(a,{pos:[c.x||0,c.y||0,c.z||0],yaw:c.yaw||0,yawT:null,turn:0,turnT:0,look:[0,0],hands:{},fly:0,nod:0,tilt:0,lean:0,seat:0,squash:1,shrug:0,tint:[1,1,1,0],visible:c.an?false:true,t:0,lag:[0,0,0],lagV:[0,0,0],ph:null,ch:{},vis:{mo:0,rong:0,tron:0,mim:0,rang:0},spk:0,sayT:null,extra:{},travel:true,feet:null,px:undefined,ten:n,nhin:c.nhin||null,scale:(CAO[a.id]||1.7)/a.r.cao*(c.co||1)});a.clip=a.prev=null;a.mixT=1;a.face(c.mat||null,1);if(c.dong)a.play(c.dong,{cut:1});a.update(0)}
   for(const[n,c]of Object.entries(k.do||{})){const p=this.P[n];Object.assign(p,{pos:[c.x||0,c.y||0,c.z||0],rot:Q.euler(...(c.xoay||[0,0,0])),scale:c.co||1,open:c.mo||0,hold:null,vel:null,spin:null,visible:!c.an,t:0,tint:[1,1,1,0],ten:n,path:null});if(c.tay)p.attach(this.A[c.tay[0]],c.tay[1],c.tay[2]||{})}
@@ -24,7 +24,7 @@ class Director{
   let fov=o.fov||34,yaw=o.goc||0,pit=o.cao||0,at,frac,span;const lo=Math.min(...A.map(a=>a.pos[1]));const spread=A.length>1?Math.max(...A.map(a=>a.pos[0]))-Math.min(...A.map(a=>a.pos[0]))+1.0:0;
   if(k==='toan'){const top=Math.max(...hd.map(p=>p[1]))+H*.13;span=(top-lo)*1.22;at=[mid[0],lo+(top-lo)*.5,mid[2]];if(spread)span=Math.max(span,spread*1.12/asp)}
   else if(k==='trung'){span=H*.62;at=[mid[0],mid[1]-H*.13,mid[2]];if(spread)span=Math.max(span,spread/asp*1.02)}
-  else if(k==='can'){const h=(mainA&&mainA.r&&mainA.r.dau?mainA.r.dau*mainA.scale:H*.14);span=h*(o.ti||2.35);at=[mid[0],mid[1]+h*.12,mid[2]]}
+  else if(k==='can'){const lo=mainA&&mainA.r?{khunglong:.30,noi:.34}[mainA.r.loai]:0,h=lo?H*lo:(mainA&&mainA.r&&mainA.r.dau?mainA.r.dau*mainA.scale:H*.14);span=h*(lo?2.35:o.ti||2.35);at=[mid[0],mid[1]+h*(lo?.45:.12),mid[2]]}
   else if(k==='dacta'){const p=this.point(s.vao);span=o.rong||.5;at=p}
   else if(k==='thap'){span=H*1.22;at=[mid[0],lo+H*.56,mid[2]];pit=-13;fov=o.fov||44}
   else if(k==='cao'){span=H*1.7;at=[mid[0],lo+H*.45,mid[2]];pit=30}
@@ -62,7 +62,7 @@ class Director{
   this.reset();this.on=true;let last=performance.now(),acc=0;const f=now=>{if(!this.on)return;acc+=Math.min(.12,(now-last)/1000);last=now;while(acc>=this.dt){this.step(this.dt);acc-=this.dt}for(const c of this.cue.splice(0))this.sound(c);this.draw();if(onTick)onTick(this.t);if(this.t<this.end)requestAnimationFrame(f);else{this.on=false;if(onTick)onTick(this.end,true)}};requestAnimationFrame(f)}
  stop(){this.on=false;for(const s of this.live||[])try{s.stop()}catch{}this.live=[]}
  wav(g){return g.includes('/')?g+'.wav':g.startsWith('AT')?'audio/'+g+'.wav':'voices/'+g+'.wav'}
- sound(c){if(!this.audio||!this.buf[c.u])return;const a=this.audio,s=a.createBufferSource(),g=a.createGain(),p=a.createStereoPanner?a.createStereoPanner():null;s.buffer=this.buf[c.u];s.loop=!!c.lap;g.gain.value=c.to;if(c.lap&&c.dai){g.gain.setValueAtTime(c.to,a.currentTime+c.dai-.4);g.gain.linearRampToValueAtTime(0,a.currentTime+c.dai);s.stop(a.currentTime+c.dai+.05)}s.connect(g);if(p){p.pan.value=clamp(c.pan||0,-1,1);g.connect(p).connect(a.destination)}else g.connect(a.destination);s.start();(this.live=this.live||[]).push(s)}
+ sound(c){if(!this.audio||!this.buf[c.u])return;const a=this.audio,s=a.createBufferSource(),g=a.createGain(),p=a.createStereoPanner?a.createStereoPanner():null;s.buffer=this.buf[c.u];s.loop=!!c.lap;g.gain.value=c.to;if(c.lap&&c.dai){g.gain.setValueAtTime(c.to,a.currentTime+c.dai-.4);g.gain.linearRampToValueAtTime(0,a.currentTime+c.dai)}s.connect(g);if(p){p.pan.value=clamp(c.pan||0,-1,1);g.connect(p).connect(a.destination)}else g.connect(a.destination);s.start();if(c.lap&&c.dai)s.stop(a.currentTime+c.dai+.05);(this.live=this.live||[]).push(s)}
 }
 const VIEC={
  _(D,w,a,v){throw Error('Chưa có việc “'+v+'”')},

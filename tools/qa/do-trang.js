@@ -2,7 +2,7 @@
 (()=>{
 const post0={bloom:0,vig:0,grain:0,sat:1,con:1,fade:0,ab:0,grade:[1,1,1]},cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
 const base=()=>({...st.post});let keep=null;
-const flat=on=>{if(on){keep={post:st.post,reflect:st.reflect,floor:st.floor,set:st.set,dof:st.dof,light:st.light};st.post={...post0};st.reflect=0;st.floor=false;st.set=null;st.light={...st.light,night:0,warm:0}}else if(keep){Object.assign(st,keep);keep=null}};
+const flat=on=>{if(on){keep={post:st.post,reflect:st.reflect,floor:st.floor,set:st.set,dof:st.dof,light:st.light};st.post={...post0};st.reflect=0;st.floor=false;st.set=null;st.bg=[.93,.36,.88];st.light={...st.light,night:0,warm:0}}else if(keep){Object.assign(st,keep);st.bg=null;keep=null}};
 const px=(w=st.W,h=st.H)=>{st.draw();cv.width=w;cv.height=h;cx.drawImage(st.canvas,0,0,w,h);return cx.getImageData(0,0,w,h)};
 const png=im=>{cv.width=im.width;cv.height=im.height;cx.putImageData(im,0,0);return cv.toDataURL('image/png')};
 const dif=(a,b,t=16)=>{let n=0;const A=a.data,B=b.data;for(let i=0;i<A.length;i+=4)if(Math.abs(A[i]-B[i])+Math.abs(A[i+1]-B[i+1])+Math.abs(A[i+2]-B[i+2])>t*3)n++;return n/(A.length/4)};

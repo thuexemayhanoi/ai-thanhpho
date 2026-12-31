@@ -1,4 +1,4 @@
-"""30 đạo cụ thiếu theo kịch bản 250 tập, nặn bằng tools/rig/nan.glsl (hình khối thật, không lấy tài sản ngoài).
+"""32 đạo cụ và thú nuôi thiếu theo kịch bản 250 tập, nặn bằng tools/rig/nan.glsl (hình khối thật, không lấy tài sản ngoài).
 python tools/rig/bo_sung.py → art/bo-sung/*.webp, rig/props/*.webp, props.json và data/bo-sung.json.
 Mã BS09, BS17, BS21 có công thức nặn nhưng không tập nào cần nên không tính vào kho."""
 import json,base64
@@ -8,7 +8,7 @@ from prep import ROOT,CACHE,bleed
 # mã: tên, cỡ thật (m), kiểu biến đổi, tập dùng, điểm cầm
 M={'BS01':('Ô che mưa',.95,'xoay',[189],(.5,.80)),'BS02':('Thang gỗ',2.2,'bop',[41],(.5,.5)),'BS03':('Cần câu có phao',1.6,'bop',[3,10],(.06,.93)),'BS04':('Xe nôi',1.05,'chay',[10],(.9,.1)),'BS05':('Quạt nan cầm tay',.42,'bop',[33,178],(.5,.90)),'BS06':('Quạt trần',1.3,'xoay',[21,119],(.5,.5)),'BS07':('Võng',2.6,'bop',[14],(.5,.5)),'BS08':('Búa gỗ xử án',.40,'bop',[74,141,240],(.86,.86)),'BS10':('Huy chương vàng',.24,'xoay',[164],(.5,.1)),'BS11':('Con cá',.42,'chay',[3,91,122],(.2,.5)),'BS12':('Nồi cá kho',.40,'bop',[4,135,202,242],(.5,.55)),
 'BS13':('Bánh mì kẹp',.34,'bop',[127,136,173],(.5,.6)),'BS14':('Kẹo mút',.26,'xoay',[149,216],(.5,.92)),'BS15':('Cái thìa',.22,'bop',[84,133,140,143],(.8,.85)),'BS16':('Ngọn hải đăng',5,'bat',[212],(.5,.5)),'BS18':('Kéo cắt tóc',.22,'keo',[38],(.5,.85)),'BS19':('Ghế cắt tóc',1.35,'xoay',[38],(.5,.5)),'BS20':('Va li kéo',.85,'chay',[80],(.5,.03)),'BS22':('Cây rau xanh',.30,'bop',[133,204,233],(.5,.94)),'BS23':('Thảm chùi chân',.75,'cuon',[246],(.5,.5)),'BS24':('Dây pháo đỏ',.60,'chay',[66],(.5,.03)),'BS25':('Hộp kem ba viên',.26,'bop',[4,131,146,157],(.5,.75)),
-'BS26':('Bồn cầu',.80,'nap',[12,69],(.5,.5)),'BS27':('Núi muối và xẻng',1.5,'bop',[130],(.5,.5)),'BS28':('Cổng về đích',4,'bop',[47,72,181,198],(.5,.5)),'BS29':('Chồng chăn gối',.85,'bop',[6,93,211],(.5,.6)),'BS30':('Túi lưới rau củ',.45,'bop',[95],(.5,.12)),'BS31':('Buồng thang máy',2.5,'bat',[6,93,106,146,241],(.5,.5)),'BS32':('Huy hiệu ngôi sao',.14,'xoay',[9],(.5,.5)),'BS33':('Gói cốm lá sen',.30,'bop',[33],(.5,.75))}
+'BS26':('Bồn cầu',.80,'nap',[12,69],(.5,.5)),'BS27':('Núi muối và xẻng',1.5,'bop',[130],(.5,.5)),'BS28':('Cổng về đích',4,'bop',[47,72,181,198],(.5,.5)),'BS29':('Chồng chăn gối',.85,'bop',[6,93,211],(.5,.6)),'BS30':('Túi lưới rau củ',.45,'bop',[95],(.5,.12)),'BS31':('Buồng thang máy',2.5,'bat',[6,93,106,146,241],(.5,.5)),'BS32':('Huy hiệu ngôi sao',.14,'xoay',[9],(.5,.5)),'BS33':('Gói cốm lá sen',.30,'bop',[33],(.5,.75)),'BS34':('Mèo mướp',.48,'chay',[113],(.5,.6)),'BS35':('Chó con vàng',.52,'chay',[139],(.5,.6))}
 def main():
     art=ROOT/'art/bo-sung';art.mkdir(parents=True,exist_ok=True);out=ROOT/'rig/props';f=out/'props.json';db=json.loads(f.read_text()) if f.exists() else {};L=[]
     for n,(ten,sz,mo,tap,cam) in M.items():

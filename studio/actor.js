@@ -22,7 +22,7 @@ class Actor{
   this.pos=[0,0,0];this.yaw=0;this.lean=0;this.scale=(CAO[r.id]||1.7)/r.cao;this.h=CAO[r.id]||1.7;this.t=0;this.seed=[...r.id].reduce((s,c)=>s*31+c.charCodeAt(0),7)%1000;this.clip=null;this.prev=null;this.ch={};this.chT={};this.vis={...REST};this.lag=[0,0,0];this.lagV=[0,0,0];this.look=[0,0];this.lk=[0,0];this.hands={};this.tint=[1,1,1,0];this.squash=1;this.breath=1;this.travel=true;this.extra={};this.sayT=null;this.over={};Object.assign(this,TINH[r.id]||{})}
  play(id,o={}){const c=Pose.clips[id];if(!c)throw Error('Chưa có động tác '+id);if(this.clip&&!o.cut)this.prev={c:this.clip,t:this.ct,id:this.cid};this.clip=c;this.cid=id;this.ct=o.at||0;this.speed=o.speed||1;this.loop=o.loop??c.loop;this.mixT=o.cut?1:0;if(o.cut)this.cutNow=true;this.feet=null;return this}
  stop(){if(this.clip)this.prev={c:this.clip,t:this.ct,id:this.cid};this.clip=null;this.mixT=0;return this}
- face(id,amount=1){this.chT=id?Face(id,amount):{};return this}
+ face(id,amount=1){const c=this.chT=id?Face(id,amount):{};/* hài hoạt hình: đẩy nét diễn mạnh hơn mẫu gốc */for(const k in c)if(!/blink|look/.test(k))c[k]=Math.min(1.32,c[k]*(k==='jaw'?1.12:1.38));return this}
  say(track,t0=0){this.sayT=track?{track,t:t0}:null;return this}
  clipV(c,t,loop){const v=sample(loop&&!c.loop?{...c}:c,loop&&!c.loop?t%c.sec:t,HUM);return v}
  update(dt){this.t+=dt;this.mixT=Math.min(1,(this.mixT??1)+dt/.22);let v={...HUM},w=0,id=null;
@@ -86,7 +86,7 @@ class Actor{
 }
 function visAt(tr,t){const k=tr.k;if(t<=k[0][0])return{...REST};let i=1;while(i<k.length&&k[i][0]<t)i++;if(i>=k.length)return{...REST};const a=k[i-1],b=k[i],f=sm(0,1,(t-a[0])/Math.max(1e-3,b[0]-a[0]));return{mo:lerp(a[1],b[1],f),rong:lerp(a[2],b[2],f),tron:lerp(a[3],b[3],f),mim:lerp(a[4],b[4],f),rang:lerp(a[5],b[5],f)}}
 /* ---- tư thế theo loại cơ thể ---- */
-const Kind={};
+const Kind={},capQ=(q,m)=>{if(q[3]<0)q=q.map(v=>-v);const a=2*Math.acos(Math.min(1,q[3]))/rad;return a<.05?q:Q.slerp(Q.id(),q,m*(1-Math.exp(-a/m))/a)};
 Kind.nguoi=(A,v,w,id,dt)=>{const R=A.rest,bi=A.bi,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],t=A.t,br=Math.sin(t*1.75+A.seed)*A.breath,H=A.r.cao,sway=Math.sin(t*.62+A.seed*.7);
  const walk=DI.has(id)&&w>.05,hd=v.hipR-v.hipL,lean=v.spine*w;
  // trọng tâm dồn sang chân trụ, hông và vai xoay ngược chiều
@@ -101,12 +101,14 @@ Kind.nguoi=(A,v,w,id,dt)=>{const R=A.rest,bi=A.bi,X=[1,0,0],Y=[0,1,0],Z=[0,0,1],
   let q1=tw(r1,d1,(arm-b0)*.8),q2=tw(r2,d2,(arm-b0)*.8+(el-e0)*.7);if(dt>0){const S=A.sq||(A.sq={}),lim=(q,k)=>{const p=S[k];if(p){const d=Math.abs(p[0]*q[0]+p[1]*q[1]+p[2]*q[2]+p[3]*q[3]),g=2*Math.acos(Math.min(1,d)),mx=17*dt;if(g>mx)q=Q.slerp(p,q,mx/g)}return S[k]=q};q1=lim(q1,ab);q2=lim(q2,'f'+s)}const ik=A.hands[s];A.set(ab,Q.mul(cq,q1));A.set('fore'+s,Q.mul(cq,q2));
   if(ik&&ik.w>0&&!A.khoanh){const sh=A.gp[bi[ab]],T=ik.local?ik.p:A.toLocal(ik.p),l1=V.len(V.sub(R[bi['fore'+s]],R[bi[ab]])),l2=V.len(V.sub(R[bi['prop'+s]],R[bi['fore'+s]]));let d=V.sub(T,sh),L=Math.min(V.len(d),(l1+l2)*.995),n=V.norm(d),pole=V.norm(ik.pole||[sg*.75,-.75,-.35]),pe=V.norm(V.sub(pole,V.mul(n,V.dot(pole,n)))),ca=clamp((l1*l1+L*L-l2*l2)/(2*l1*L),-1,1),E=V.add(V.mul(n,l1*ca),V.mul(pe,l1*Math.sqrt(1-ca*ca))),f=V.sub(V.mul(n,L),E);
    const rr=V.norm(V.sub(R[bi['prop'+s]],R[bi['fore'+s]]));A.gq[bi[ab]]=Q.slerp(A.gq[bi[ab]],Q.from(r1,V.norm(E)),ik.w);A.set('fore'+s,Q.slerp(A.gq[bi['fore'+s]],Q.from(rr,V.norm(f)),ik.w))}
+  // biên cử động riêng của từng tay: vượt quá thì lớp ảnh bị kéo rách, nên khớp dừng êm trong giới hạn đã đo
+  const gh=A.r.bien?A.r.bien[s]:180;if(gh<170){const ua=capQ(Q.mul(Q.inv(cq),A.gq[bi[ab]]),gh),fa=capQ(Q.mul(Q.inv(A.gq[bi[ab]]),A.gq[bi['fore'+s]]),gh);A.set(ab,Q.mul(cq,ua));A.set('fore'+s,Q.mul(A.gq[bi[ab]],fa))}
   A.rel('hand'+s,Q.mul(Q.axis(X,s==='R'?-v.wrist*w*.7:0),Q.axis(Z,(A.wristZ&&A.wristZ[s])||0)));A.rel('fin'+s,Q.axis(X,-(12+v.grip*26)*w*.5+br));A.rel('prop'+s,Q.id())}
  // chân: hướng tuyệt đối theo gốc, bàn chân bám sàn
  const cal=[],damp=A.r.co[1]?.62:1;for(const s of'RL'){const hip=(v['hip'+s]-HUM['hip'+s])*w*damp,kn=Math.max(-2,(v['knee'+s]-HUM['knee'+s]))*w*damp,gt=Q.axis(X,-hip),gs=Q.axis(X,-(hip-kn));A.set('thigh'+s,gt);A.set('shin'+s,gs);cal.push([hip-kn,s])}
  for(const[an,s]of cal){const pit=an<0?an*.62:an*.35;A.set('foot'+s,Q.axis(X,-pit));A.rel('toe'+s,Q.axis(X,an<-24?(an+24)*.55:0))}
  // hạ thân để chân thấp nhất chạm sàn
- const sole=s=>{const a=A.gp[bi['foot'+s]],q=A.gq[bi['foot'+s]],f=R[bi['foot'+s]],tl=[0,-f[1],.045*H],hl=[0,-f[1],-.03*H];return Math.min(a[1]+Q.rot(q,tl)[1],a[1]+Q.rot(q,hl)[1])},lowR=sole('R'),lowL=sole('L');let lift=-Math.min(lowR,lowL);if(id&&AIR.has(id))lift+=Math.max(0,-v.y)*.0075*H*w;if(A.seat)lift=A.seat;if(A.fly)lift+=A.fly/A.scale;
+ const sole=s=>{const a=A.gp[bi['foot'+s]],q=A.gq[bi['foot'+s]],f=R[bi['foot'+s]],tl=[0,-f[1],.045*H],hl=[0,-f[1],-.03*H];return Math.min(a[1]+Q.rot(q,tl)[1],a[1]+Q.rot(q,hl)[1])},lowR=sole('R'),lowL=sole('L');let lift=-Math.min(lowR,lowL);if(id&&AIR.has(id))lift+=Math.max(0,-v.y)*.0075*H*w;lift=Math.max(lift,.082*H-A.gp[bi.pelvis][1]);if(A.seat)lift=A.seat;if(A.fly)lift+=A.fly/A.scale;
  for(let i=1;i<A.gp.length;i++)A.gp[i][1]+=lift;
  // đi theo bước chân: thân tiến đúng bằng quãng chân trụ lùi lại, nên chân không trượt
  const fz={R:A.gp[bi.footR][2],L:A.gp[bi.footL][2]},st=lowR<lowL?'R':'L';if(A.feet&&walk&&A.travel&&dt>0){const d=(A.feet[A.stance]-fz[A.stance])*A.scale*(this_ok(d_abs(A.feet[A.stance]-fz[A.stance]),H)?1:0),y=A.yaw*rad;A.pos[0]+=Math.sin(y)*d;A.pos[2]+=Math.cos(y)*d}else if(id&&!walk&&!(A.over.x!=null)){const dx=(v.x-(A.px??v.x))*.0075*H*A.scale*w,y=A.yaw*rad;if(Math.abs(dx)<.2&&A.travel){A.pos[0]+=Math.sin(y)*dx;A.pos[2]+=Math.cos(y)*dx}}A.px=v.x;A.feet=fz;A.stance=st;A.low={R:lowR+lift,L:lowL+lift};
